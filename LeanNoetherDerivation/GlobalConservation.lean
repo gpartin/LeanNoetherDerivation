@@ -192,7 +192,7 @@ theorem regionSum_sourceFlux_eq
           exact (hs hi).elim
         · have hne : (c19Bond geometry edge).source ≠ site :=
             fun h => he h.symm
-          simp [hi, he, hne]
+          simp [hi, hne]
       · simp [hi]
     simp_rw [hterm]
     simp [hs]
@@ -254,7 +254,7 @@ theorem regionSum_targetFlux_eq
           exact (ht hi).elim
         · have hne : (c19Bond geometry edge).target ≠ site :=
             fun h => he h.symm
-          simp [hi, he, hne]
+          simp [hi, hne]
       · simp [hi]
     simp_rw [hterm]
     simp [ht]

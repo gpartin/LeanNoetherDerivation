@@ -75,7 +75,7 @@ theorem noether_first_moment_certificate
         h * positionBondMoment geometry state position := by
   exact charge_moment_update_balance geometry state position charge h
 
-theorem noether_continuous_power_certificate [Fintype Site]
+theorem noether_continuous_power_certificate
     (v a : Coordinate Site) (potentialRate : ℝ)
     (heuler : potentialRate = -dot a v) :
     continuousPowerResidual v a potentialRate = 0 := by

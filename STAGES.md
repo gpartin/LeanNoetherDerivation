@@ -98,10 +98,20 @@ condition in `FiniteNoetherCertificate`. This proves a finite discrete
 Noether-style balance certificate. It does not by itself provide a continuum
 stress tensor or physical interpretation.
 
+## Stage 12 — typed stress-energy limit interface — PASS (conditional)
+
+`ContinuumStress.lean` exposes the C19 weighted second-moment tensor and a
+typed `DiscreteStressEnergyBalance`/`ScaledStressEnergyFamily`. Lean proves
+that exact discrete divergence balance plus the declared componentwise
+convergence hypotheses implies a divergence-free limiting tensor contraction.
+The theorem is conditional because this repository does not yet select a
+physical scaling family or prove its compactness/convergence from v40.5.
+
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational
-  ruler and proving the required continuum convergence.
+- Instantiate the typed stress-energy family with a concrete v40.5 scaling
+  and prove its convergence; the abstract transfer theorem is complete.
 - Establish physical charge, continuum units, and sector identifications only
   after those observer and unit-scale gates are separately proven.
 

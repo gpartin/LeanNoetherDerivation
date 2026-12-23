@@ -23,6 +23,8 @@ formalizes:
 - the explicit v40.5 Lagrangian/Hamiltonian pair and the exact centered-step
   Hamiltonian increment/conservation condition.
 - a single `FiniteNoetherCertificate` collecting the proven finite balances.
+- the C19 weighted second-moment tensor and a typed conditional
+  stress-energy divergence-free limit interface.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 unconditionally: `ActionBalance.lean` proves the exact increment and shows
@@ -57,4 +59,7 @@ The highest verified interfaces are
 identities plus explicitly conditional bridges, not a completed Noether
 theorem for the continuum. The integrated
 `LeanNoether.finite_noether_certificate` is a finite discrete Noether-style
-certificate; it is not a claim of experimental physics.
+certificate. `ContinuumStress.lean` proves the corresponding continuum
+divergence statement when a declared scaled tensor family has exact discrete
+balance and componentwise convergence. It does not silently manufacture that
+family or claim experimental physics.

@@ -12,6 +12,7 @@ import LeanNoetherDerivation.MomentBalance
 import LeanNoetherDerivation.ContinuousEnergy
 import LeanNoetherDerivation.ContinuumLimit
 import LeanNoetherDerivation.ActionBalance
+import LeanNoetherDerivation.ContinuumStress
 import LeanNoetherDerivation.Audit
 import LeanNoetherDerivation.Variational
 import LeanNoetherDerivation.PathBounds

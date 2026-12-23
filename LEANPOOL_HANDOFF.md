@@ -20,7 +20,9 @@ centered-step Hamiltonian increment/conservation condition. It keeps the
 nonlinear centered-update defect explicit and does not claim unconditional
 nonlinear-Verlet Hamiltonian conservation, a full continuum stress-energy
 tensor, Newton, or physical charge. The integrated finite certificate is
-explicitly labeled discrete/scoped. A LeanPool submission must
+explicitly labeled discrete/scoped. `ContinuumStress.lean` adds only a typed
+conditional stress-energy limit interface; it does not assert a physical
+scaling or convergence result. A LeanPool submission must
 use a clean checkout and the Git-pinned lakefile; no local path dependency or
 `.lake` cache belongs in the submission.
 

@@ -5,6 +5,7 @@ public import LeanNoetherDerivation.MomentBalance
 public import LeanNoetherDerivation.ContinuousEnergy
 public import LeanNoetherDerivation.ContinuumLimit
 public import LeanNoetherDerivation.ActionBalance
+public import LeanNoetherDerivation.ContinuumStress
 
 @[expose] public section
 
@@ -161,5 +162,18 @@ theorem finite_noether_certificate : FiniteNoetherCertificate Site where
   centeredEnergy := by
     intro U h old now a hh
     exact centered_path_energy_conserved_iff U h hh old now a
+
+theorem noether_c19_geometry_moment_certificate (a b : SpatialAxis) :
+    c19SecondMomentTensor a b = if a = b then 12 else 0 := by
+  exact c19_second_moment_tensor_isotropic a b
+
+theorem noether_continuum_stress_certificate
+    (balance : DiscreteStressEnergyBalance)
+    (limit : StressEnergyTensor)
+    (hlimit : ∀ a,
+      Tendsto (fun n => stressEnergyResidual balance n a)
+        atTop (𝓝 (∑ b : SpacetimeAxis, limit a b))) :
+    ∀ a, (∑ b : SpacetimeAxis, limit a b) = 0 := by
+  exact continuum_stress_energy_divergence_free balance limit hlimit
 
 end LeanNoether

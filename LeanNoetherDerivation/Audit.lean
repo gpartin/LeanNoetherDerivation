@@ -9,6 +9,7 @@ public import LeanNoetherDerivation.ContinuumStress
 public import LeanNoetherDerivation.StressEnergyEmergence
 public import LeanNoetherDerivation.Symmetry
 public import LeanNoetherDerivation.NoetherTheorem
+public import LeanNoetherDerivation.CanonicalMomentum
 
 @[expose] public section
 
@@ -209,5 +210,14 @@ theorem noether_canonical_current_certificate
     (hderiv : ∀ t, HasDerivAt (fun s => canonicalPair (p s) (xi s)) 0 t) :
     ∀ s t, canonicalPair (p s) (xi s) = canonicalPair (p t) (xi t) := by
   exact noether_current_conserved p xi pDot xiDot hdiff hderiv
+
+theorem noether_v40_5_canonical_momentum_certificate
+    {Site : Type} [Fintype Site]
+    (B : ℝ) (v direction : Velocity Site) :
+    HasDerivAt
+      (fun eps : ℝ => LeanDirac.kinetic B
+        (velocityLineV40_5 v direction eps))
+      (canonicalKineticMomentum B v direction) 0 := by
+  exact canonical_momentum_is_kinetic_directional_derivative B v direction
 
 end LeanNoether

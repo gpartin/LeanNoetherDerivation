@@ -140,24 +140,29 @@ It is not yet a four-component continuum tensor: block labels are not silently
 identified with spatial axes, and the spatial tensor/divergence convergence
 still has to be proved rather than postulated.
 
-## Stage 13 — canonical V40.5 Noether theorem — PARTIAL
+## Stage 13 — canonical V40.5 Noether theorem — PARTIAL (kinetic momentum proved)
 
 `Symmetry.lean` proves invariance of the complete V40.5 Lagrangian under
 independent unit-modulus global rotations of the native complex `Psi` and
 `chi` fields. `NoetherTheorem.lean` proves the generic finite-coordinate
 canonical-pair derivative and conservation identities.
 
-The remaining action-specific gate is to identify the full real-coordinate
-canonical momentum and show that the native V40.5 acceleration satisfies the
-Euler--Lagrange contraction for the phase generators. The existing phase-pair
-bond current cannot be relabeled a Noether current until that equality is
-proved.
+`CanonicalMomentum.lean` now proves the V40.5 kinetic part explicitly: the
+directional derivative of the actual `Psi` plus `B`-weighted `chi` kinetic
+energy is the real-coordinate canonical kinetic momentum. This is a current
+V40.5 result and does not use the older V3.7 compatibility namespace.
+
+The remaining action-specific gate is the potential/force contraction and its
+use on a differentiable path satisfying the V40.5 Euler--Lagrange equations.
+The existing phase-pair bond current cannot be relabeled a Noether current
+until that full equality is proved.
 
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational
-- Instantiate the V40.5 phase generator with the real-coordinate canonical
-  momentum and close the global phase Noether theorem.
+- Extend the proved V40.5 kinetic canonical momentum to the full
+  action-derived Euler--Lagrange contraction, then close the global phase
+  Noether theorem.
 - Replace the zero site-coordinate placeholder before claiming spatial
   translation or momentum conservation.
 - Instantiate the typed stress-energy family with a concrete v40.5 scaling

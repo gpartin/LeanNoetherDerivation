@@ -17,6 +17,7 @@ import LeanNoetherDerivation.CoarseGrainingBridge
 import LeanNoetherDerivation.StressEnergyEmergence
 import LeanNoetherDerivation.Symmetry
 import LeanNoetherDerivation.NoetherTheorem
+import LeanNoetherDerivation.CanonicalMomentum
 import LeanNoetherDerivation.Audit
 import LeanNoetherDerivation.Variational
 import LeanNoetherDerivation.PathBounds

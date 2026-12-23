@@ -81,12 +81,14 @@ For each additional transformation prove that the complete V40.5 Lagrangian is u
 including the local potential, directed exterior-area bonds, and direct chi
 spring. A symmetry is not accepted merely because one term is invariant.
 
-### Stage 3 — infinitesimal generators — PASS (generic interface), OPEN (V40.5 instantiation)
+### Stage 3 — infinitesimal generators — PASS (generic interface), PARTIAL (V40.5 instantiation)
 
 `NoetherTheorem.lean` proves the finite-coordinate derivative identity for a
-canonical pairing of momentum and generator. The V40.5-specific exponential
-phase generator and its real-coordinate derivative still need to be connected
-to this interface.
+canonical pairing of momentum and generator. `CanonicalMomentum.lean` now
+connects the real-coordinate directional derivative of the V40.5 kinetic term
+to its explicit `Psi` plus `B`-weighted `chi` canonical kinetic momentum.
+The V40.5-specific exponential phase generator and its derivative still need
+to be connected to the complete action interface.
 
 Represent each continuous generator as a real tangent vector on the full
 `Psi, chi` configuration. Prove the derivative at parameter zero of the
@@ -94,12 +96,14 @@ transformed action is zero. This stage produces the exact generator and the
 canonical momentum pairing; it must not use a prepared background or a fitted
 direction.
 
-### Stage 4 — Euler--Lagrange residual and canonical momentum — PARTIAL
+### Stage 4 — Euler--Lagrange residual and canonical momentum — PARTIAL (kinetic term proved)
 
 The real-coordinate variation and native acceleration are available upstream,
-and the generic residual-to-current contraction is proved. The missing item is
-an explicit `V40.5CanonicalMomentum` structure identifying every real/imaginary
-velocity coordinate with the derivative of the complete action.
+and the generic residual-to-current contraction is proved. The kinetic part is
+now explicit in `CanonicalMomentum.lean`: its directional derivative equals
+the sum of the `Psi` momentum and the `B`-weighted `chi` momentum. The missing
+item is the corresponding complete-action Euler--Lagrange contraction,
+including the potential/force term, for every real/imaginary coordinate.
 
 Define the finite-dimensional Euler--Lagrange residual from the same action and
 the canonical momentum `p = partial L / partial qDot`. Prove the chain-rule
@@ -107,13 +111,14 @@ identity that contracts the residual with a generator. On an on-shell path,
 the residual term vanishes. This is the bridge that turns action invariance
 into a conservation theorem.
 
-### Stage 5 — global phase Noether theorem — PARTIAL
+### Stage 5 — global phase Noether theorem — PARTIAL (kinetic bridge proved)
 
-The generic conservation theorem is proved in `NoetherTheorem.lean`, and the
-global phase action symmetry is proved in `Symmetry.lean`. The remaining
-V40.5-specific work is to instantiate the canonical momentum and prove the
-Euler--Lagrange phase contraction for the native acceleration. Until that is
-done, the phase-pair readout remains a candidate current rather than a proved
+The generic conservation theorem is proved in `NoetherTheorem.lean`, the
+global phase action symmetry is proved in `Symmetry.lean`, and the kinetic
+canonical-momentum bridge is proved in `CanonicalMomentum.lean`. The remaining
+V40.5-specific work is to include the potential/force variation and prove the
+Euler--Lagrange phase contraction for a native trajectory. Until that is done,
+the phase-pair readout remains a candidate current rather than a proved
 Noether charge.
 
 For each proved global phase symmetry, define

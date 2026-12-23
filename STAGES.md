@@ -140,7 +140,7 @@ It is not yet a four-component continuum tensor: block labels are not silently
 identified with spatial axes, and the spatial tensor/divergence convergence
 still has to be proved rather than postulated.
 
-## Stage 13 — canonical V40.5 Noether theorem — PARTIAL (kinetic momentum proved)
+## Stage 13 — canonical V40.5 Noether theorem — PASS (global phase, on-shell interface)
 
 `Symmetry.lean` proves invariance of the complete V40.5 Lagrangian under
 independent unit-modulus global rotations of the native complex `Psi` and
@@ -152,17 +152,22 @@ directional derivative of the actual `Psi` plus `B`-weighted `chi` kinetic
 energy is the real-coordinate canonical kinetic momentum. This is a current
 V40.5 result and does not use the older V3.7 compatibility namespace.
 
-The remaining action-specific gate is the potential/force contraction and its
-use on a differentiable path satisfying the V40.5 Euler--Lagrange equations.
-The existing phase-pair bond current cannot be relabeled a Noether current
-until that full equality is proved.
+`PhaseContraction.lean` proves the remaining action-specific identity: the
+common phase tangent `I * (Psi, chi)` has zero contraction with the complete
+V40.5 potential first variation, including the sixth-power radial well,
+exterior-area bonds, and direct chi spring. Combining that identity with the
+kinetic result proves that the full V40.5 Lagrangian has zero directional
+variation under the common phase generator. `NoetherTheorem.lean` then supplies
+the standard conservation conclusion for a differentiable path satisfying the
+Euler--Lagrange contraction.
+
+The scope is explicit: this closes the global-phase Noether theorem at the
+action/interface level. It does not add an independent ODE-existence theorem,
+and it does not identify the resulting charge with a physical electric charge.
 
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational
-- Extend the proved V40.5 kinetic canonical momentum to the full
-  action-derived Euler--Lagrange contraction, then close the global phase
-  Noether theorem.
 - Replace the zero site-coordinate placeholder before claiming spatial
   translation or momentum conservation.
 - Instantiate the typed stress-energy family with a concrete v40.5 scaling

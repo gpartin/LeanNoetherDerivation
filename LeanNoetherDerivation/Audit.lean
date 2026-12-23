@@ -10,6 +10,7 @@ public import LeanNoetherDerivation.StressEnergyEmergence
 public import LeanNoetherDerivation.Symmetry
 public import LeanNoetherDerivation.NoetherTheorem
 public import LeanNoetherDerivation.CanonicalMomentum
+public import LeanNoetherDerivation.PhaseContraction
 
 @[expose] public section
 
@@ -219,5 +220,24 @@ theorem noether_v40_5_canonical_momentum_certificate
         (velocityLineV40_5 v direction eps))
       (canonicalKineticMomentum B v direction) 0 := by
   exact canonical_momentum_is_kinetic_directional_derivative B v direction
+
+theorem noether_v40_5_phase_potential_contraction_certificate
+    [Fintype Site] [Fintype Edge]
+    (s : State Site) (bond : Edge → Bond Site) :
+    substratePotentialFirstVariation chi0 s (commonPhaseTangent s) bond = 0 := by
+  exact substrate_potential_phase_contraction_zero chi0 s bond
+
+theorem noether_v40_5_phase_lagrangian_variation_certificate
+    [Fintype Site] [Fintype Edge]
+    (s : State Site) (v : Velocity Site) (bond : Edge → Bond Site) :
+    HasDerivAt
+      (fun eps : ℝ =>
+        substrateLagrangian chi0 chiKineticNormalization
+          (stateLine s (commonPhaseTangent s) eps)
+          (velocityLineV40_5 v (commonPhaseVelocityTangent v) eps)
+          bond)
+      0 0 := by
+  exact substrate_lagrangian_phase_directional_derivative_zero
+    chi0 chiKineticNormalization s v bond
 
 end LeanNoether

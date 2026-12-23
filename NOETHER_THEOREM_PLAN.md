@@ -81,14 +81,14 @@ For each additional transformation prove that the complete V40.5 Lagrangian is u
 including the local potential, directed exterior-area bonds, and direct chi
 spring. A symmetry is not accepted merely because one term is invariant.
 
-### Stage 3 — infinitesimal generators — PASS (generic interface), PARTIAL (V40.5 instantiation)
+### Stage 3 — infinitesimal generators — PASS (global phase)
 
 `NoetherTheorem.lean` proves the finite-coordinate derivative identity for a
-canonical pairing of momentum and generator. `CanonicalMomentum.lean` now
-connects the real-coordinate directional derivative of the V40.5 kinetic term
-to its explicit `Psi` plus `B`-weighted `chi` canonical kinetic momentum.
-The V40.5-specific exponential phase generator and its derivative still need
-to be connected to the complete action interface.
+canonical pairing of momentum and generator. `CanonicalMomentum.lean` connects
+the real-coordinate directional derivative of the V40.5 kinetic term to its
+explicit `Psi` plus `B`-weighted `chi` canonical kinetic momentum.
+`PhaseContraction.lean` supplies the common global phase tangent and proves its
+zero contraction with the complete potential.
 
 Represent each continuous generator as a real tangent vector on the full
 `Psi, chi` configuration. Prove the derivative at parameter zero of the
@@ -96,14 +96,13 @@ transformed action is zero. This stage produces the exact generator and the
 canonical momentum pairing; it must not use a prepared background or a fitted
 direction.
 
-### Stage 4 — Euler--Lagrange residual and canonical momentum — PARTIAL (kinetic term proved)
+### Stage 4 — Euler--Lagrange residual and canonical momentum — PASS (global phase)
 
 The real-coordinate variation and native acceleration are available upstream,
-and the generic residual-to-current contraction is proved. The kinetic part is
-now explicit in `CanonicalMomentum.lean`: its directional derivative equals
-the sum of the `Psi` momentum and the `B`-weighted `chi` momentum. The missing
-item is the corresponding complete-action Euler--Lagrange contraction,
-including the potential/force term, for every real/imaginary coordinate.
+and the generic residual-to-current contraction is proved. For the common
+global phase, `CanonicalMomentum.lean` and `PhaseContraction.lean` together
+show that the kinetic and potential pieces give the complete action
+directional derivative and its phase contraction.
 
 Define the finite-dimensional Euler--Lagrange residual from the same action and
 the canonical momentum `p = partial L / partial qDot`. Prove the chain-rule
@@ -111,15 +110,15 @@ identity that contracts the residual with a generator. On an on-shell path,
 the residual term vanishes. This is the bridge that turns action invariance
 into a conservation theorem.
 
-### Stage 5 — global phase Noether theorem — PARTIAL (kinetic bridge proved)
+### Stage 5 — global phase Noether theorem — PASS (conditional on on-shell path)
 
 The generic conservation theorem is proved in `NoetherTheorem.lean`, the
-global phase action symmetry is proved in `Symmetry.lean`, and the kinetic
-canonical-momentum bridge is proved in `CanonicalMomentum.lean`. The remaining
-V40.5-specific work is to include the potential/force variation and prove the
-Euler--Lagrange phase contraction for a native trajectory. Until that is done,
-the phase-pair readout remains a candidate current rather than a proved
-Noether charge.
+global phase action symmetry is proved in `Symmetry.lean`, and the complete
+V40.5 phase directional variation is proved in `CanonicalMomentum.lean` and
+`PhaseContraction.lean`. Therefore the canonical phase charge is conserved for
+any differentiable trajectory satisfying the stated Euler--Lagrange contraction.
+The theorem is an action-level/on-shell result; it is not a claim of physical
+electric charge or of a separate trajectory-existence theorem.
 
 For each proved global phase symmetry, define
 
@@ -227,9 +226,9 @@ metric or by naming an arbitrary block flux a tensor component.
 
 The first publishable milestone is:
 
-> V40.5 has an action-derived global phase Noether charge and a conserved
-> continuous-time Hamiltonian, with exact finite-region and block-interface
-> continuity laws.
+> V40.5 has an action-derived global phase Noether charge, conditional on the
+> standard Euler--Lagrange trajectory interface, together with exact
+> finite-region and block-interface continuity laws.
 
 That milestone does not claim a physical stress-energy tensor, general
 relativity, or an experimentally calibrated metric.

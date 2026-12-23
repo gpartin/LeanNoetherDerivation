@@ -18,6 +18,7 @@ import LeanNoetherDerivation.StressEnergyEmergence
 import LeanNoetherDerivation.Symmetry
 import LeanNoetherDerivation.NoetherTheorem
 import LeanNoetherDerivation.CanonicalMomentum
+import LeanNoetherDerivation.PhaseContraction
 import LeanNoetherDerivation.Audit
 import LeanNoetherDerivation.Variational
 import LeanNoetherDerivation.PathBounds

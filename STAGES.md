@@ -5,6 +5,11 @@ Klein–Gordon, Maxwell, lensing, or dark-energy extension. Its dependency is
 one-way: the locked `C19Core` v40.5 action is imported, and sector-specific
 projects may consume these balance identities later.
 
+The top-down execution plan for the actual Noether theorem is in
+[`NOETHER_THEOREM_PLAN.md`](NOETHER_THEOREM_PLAN.md). This stage ledger records
+what is already proved; the plan distinguishes the finite action theorem from
+the still-open continuum stress-energy construction.
+
 ## Stage 1 — authority and finite-state interfaces — PASS
 
 Use the local C19Core v40.5 extension at commit

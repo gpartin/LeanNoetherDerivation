@@ -6,6 +6,7 @@ public import LeanNoetherDerivation.ContinuousEnergy
 public import LeanNoetherDerivation.ContinuumLimit
 public import LeanNoetherDerivation.ActionBalance
 public import LeanNoetherDerivation.ContinuumStress
+public import LeanNoetherDerivation.StressEnergyEmergence
 
 @[expose] public section
 
@@ -175,5 +176,17 @@ theorem noether_continuum_stress_certificate
         atTop (𝓝 (∑ b : SpacetimeAxis, limit a b))) :
     ∀ a, (∑ b : SpacetimeAxis, limit a b) = 0 := by
   exact continuum_stress_energy_divergence_free balance limit hlimit
+
+theorem noether_native_block_flux_certificate
+    {Block : Type} [Fintype Block]
+    (p : C19Core.CoarseGraining.Partition Site Block)
+    (q v : State Site) (bond : C19Edge Site → LeanDirac.Bond Site) :
+    (∀ b, ∃ d : ℝ,
+      HasDerivAt
+        (fun t : ℝ => blockEnergy p (stateLine q v t)
+          (stateLine v (LeanGauge.acceleration q bond) t) bond b) d 0 ∧
+      d = -(∑ c, blockFlux p q v bond b c)) ∧
+      (∑ b, ∑ c, blockFlux p q v bond b c = 0) := by
+  exact action_derived_block_flux_balance p q v bond
 
 end LeanNoether

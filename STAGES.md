@@ -122,6 +122,19 @@ This closes the native energy/readout connection only. The spatial tensor,
 its divergence, and the required refinement convergence remain explicit
 hypotheses; no physical continuum stress tensor is asserted here.
 
+## Stage 12b — exact finite-volume stress-energy precursor — PASS (discrete)
+
+`StressEnergyEmergence.lean` defines block energy and the action-derived
+interface flux. Lean proves that each block's energy rate is the negative
+sum of its interface fluxes, that the interface flux is antisymmetric, and
+that the total flux over a closed partition cancels exactly. This is the
+native finite-volume conservation law from which a stress-energy tensor can
+be built after choosing coordinates and a refinement map.
+
+It is not yet a four-component continuum tensor: block labels are not silently
+identified with spatial axes, and the spatial tensor/divergence convergence
+still has to be proved rather than postulated.
+
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational

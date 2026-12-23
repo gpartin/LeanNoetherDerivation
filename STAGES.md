@@ -48,6 +48,14 @@ and `MomentumBalance.lean`.
 reverse-current law, and centered-defect identity. The highest current claim
 is this finite v40.5 balance layer.
 
+## Stage 7 — finite path aggregation — PASS (scoped)
+
+`PathBounds.lean` sums the one-step residual over a finite path, proves the
+successor recurrence, absolute-value bound, uniform `N * r` estimate, and the
+zero-total result when every step satisfies the exact-work premise. This is an
+aggregation contract for later conservation proofs; it does not assert that
+the nonlinear centered update has zero residual without that premise.
+
 ## Open gates
 
 - Derive the full Euler–Lagrange time derivative of the nonlinear v40.5

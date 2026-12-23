@@ -13,6 +13,7 @@ formalizes:
 - a local charge-update continuity residual;
 - finite-region flux notation and first-moment interfaces;
 - an explicit centered-update energy defect and a finite-horizon bound.
+- finite-path residual aggregation with an explicit uniform bound.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 exactly. The current is a native phase-pair readout, not automatically physical

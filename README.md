@@ -25,6 +25,8 @@ formalizes:
 - a single `FiniteNoetherCertificate` collecting the proven finite balances.
 - the C19 weighted second-moment tensor and a typed conditional
   stress-energy divergence-free limit interface.
+- exact C19Core coarse-grained regional energy, interface-power, and centered
+  balance adapters, plus an action-backed stress-energy family wrapper.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 unconditionally: `ActionBalance.lean` proves the exact increment and shows
@@ -44,9 +46,11 @@ lake update
 lake build
 ```
 
-The project is pinned to C19Core commit
-`0bf8f898a7d44ce08b3eb03e52262fed489e6a40`. The source is intentionally kept
-one-way: `C19Core -> LeanNoetherDerivation`; other sector repositories may
+The local integration currently uses the sibling C19Core checkout at commit
+`c5d82485f2fa01bc00cbea40fa033fe6f7405cb3` through a path dependency. Before
+publishing this consumer, replace that local path with the corresponding
+public Git pin after the C19Core commit is pushed. The source is intentionally
+kept one-way: `C19Core -> LeanNoetherDerivation`; other sector repositories may
 depend on this project later, but this project does not depend on them.
 
 ## Claim boundary
@@ -61,5 +65,8 @@ theorem for the continuum. The integrated
 `LeanNoether.finite_noether_certificate` is a finite discrete Noether-style
 certificate. `ContinuumStress.lean` proves the corresponding continuum
 divergence statement when a declared scaled tensor family has exact discrete
-balance and componentwise convergence. It does not silently manufacture that
-family or claim experimental physics.
+balance and componentwise convergence. `CoarseGrainingBridge.lean` ties that
+family's energy readout to C19Core's action-derived regional energy and
+exposes the exact interface-power identities. It does not silently
+manufacture the spatial tensor, convergence family, or claim experimental
+physics.

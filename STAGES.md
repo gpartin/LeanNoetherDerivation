@@ -7,7 +7,8 @@ projects may consume these balance identities later.
 
 ## Stage 1 — authority and finite-state interfaces — PASS
 
-Use the pinned C19Core commit `0bf8f898a7d44ce08b3eb03e52262fed489e6a40`.
+Use the local C19Core v40.5 extension at commit
+`c5d82485f2fa01bc00cbea40fa033fe6f7405cb3` while the public pin is prepared.
 Expose finite-site coordinates, the native Hamiltonian, C19 bonds, and the
 centered-update variables without changing the action. `Definitions.lean` and
 `NativeBalance.lean` complete this stage.
@@ -107,11 +108,26 @@ convergence hypotheses implies a divergence-free limiting tensor contraction.
 The theorem is conditional because this repository does not yet select a
 physical scaling family or prove its compactness/convergence from v40.5.
 
+## Stage 12a — native coarse-graining connection — PASS (native readout)
+
+`CoarseGrainingBridge.lean` connects the C19Core limit work without changing
+the action. It proves the exact regional continuous-time energy derivative,
+the centered-step regional energy balance with its explicit work defect,
+antisymmetric interface power, partition-to-boundary power aggregation, and
+the full-region equality with the native v40.5 Hamiltonian. Its
+`CoarseGrainedStressEnergyFamily` records an action-derived regional energy
+component inside the existing typed stress-energy interface.
+
+This closes the native energy/readout connection only. The spatial tensor,
+its divergence, and the required refinement convergence remain explicit
+hypotheses; no physical continuum stress tensor is asserted here.
+
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational
 - Instantiate the typed stress-energy family with a concrete v40.5 scaling
-  and prove its convergence; the abstract transfer theorem is complete.
+  and prove its spatial-divergence convergence; the abstract transfer theorem
+  and native energy connection are complete.
 - Establish physical charge, continuum units, and sector identifications only
   after those observer and unit-scale gates are separately proven.
 

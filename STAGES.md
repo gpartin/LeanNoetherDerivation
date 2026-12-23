@@ -34,13 +34,16 @@ timestep, Lean proves that the update has zero local continuity residual. This
 is a discrete bookkeeping identity; it is not a claim that an arbitrary
 readout is the physical electric charge. See `Continuity.lean`.
 
-## Stage 5 — finite-region and first-moment interfaces — PASS (scoped)
+## Stage 5 — finite-region, global, and first-moment balances — PASS (finite)
 
 Provide outgoing/incoming region-flux notation, empty/full-region zero-flux
-lemmas, C19 reverse displacement, and center-of-charge scaling identities.
-The global region-sum cancellation is deliberately not promoted until its
-finite-support/reindexing assumptions are formalized. See `BoundaryFlux.lean`
-and `MomentumBalance.lean`.
+lemmas, C19 reverse displacement, and exact finite reindexing over the reverse
+edge equivalence. `GlobalConservation.lean` proves closed-lattice cancellation
+of the antisymmetric current, global charge-update conservation, and the exact
+finite-region balance. `MomentBalance.lean` proves the discrete first spatial
+moment identity for any observer-supplied site coordinate. See
+`BoundaryFlux.lean`, `GlobalConservation.lean`, `MomentBalance.lean`, and
+`MomentumBalance.lean`.
 
 ## Stage 6 — release audit certificate — PASS
 
@@ -56,16 +59,37 @@ zero-total result when every step satisfies the exact-work premise. This is an
 aggregation contract for later conservation proofs; it does not assert that
 the nonlinear centered update has zero residual without that premise.
 
+## Stage 8 — continuous-time power identity — PASS (conditional interface)
+
+`ContinuousEnergy.lean` proves the exact power cancellation when the
+potential directional rate is the Euler–Lagrange negative work term, and the
+standard calculus theorem that a differentiable energy curve with zero
+derivative is constant. This is the continuous-time action result. It does
+not promote the centered nonlinear update to an exactly energy-conserving
+integrator; its discrete defect remains the result in Stage 2.
+
+## Stage 9 — continuum transfer — PASS (conditional theorem)
+
+`ContinuumLimit.lean` proves that an exact family of finite balance identities
+has equal limits whenever both sides converge. It is a reusable limit bridge,
+not a proof that the v40.5 lattice has the required convergence, operational
+units, or a continuum stress tensor.
+
+## Stage 10 — translation/stress-energy boundary — PARTIAL
+
+The exact first-moment law is now proven, but a full translation generator or
+stress/energy-momentum tensor is not. Such a tensor requires an additional
+choice of continuum scaling and a proof of convergence of the moment/current
+readouts. It is intentionally not invented as a cube-level register.
+
 ## Open gates
 
-- Derive the full Euler–Lagrange time derivative of the nonlinear v40.5
-  Hamiltonian in a finite periodic lattice.
-- Prove global and finite-region charge conservation from an explicit finite
-  reindexing equivalence, rather than only the local residual/update identity.
-- Derive a translation generator and stress/energy-momentum tensor from the
-  same action.
-- Establish any continuum limit or physical identification only after the
-  operational observer and unit-scale gates are separately proven.
+- Compute the full v40.5 Euler–Lagrange derivative for the concrete nonlinear
+  action and connect it to an actual continuous-time solution.
+- Derive a translation generator/stress tensor after fixing an operational
+  ruler and proving the required continuum convergence.
+- Establish physical charge, continuum units, and sector identifications only
+  after those observer and unit-scale gates are separately proven.
 
 No stage in this repository proves Newton, general relativity, Maxwell closure,
 the physical electron, or an SI unit calibration.

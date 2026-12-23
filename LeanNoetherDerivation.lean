@@ -7,6 +7,10 @@ import LeanNoetherDerivation.BoundaryFlux
 import LeanNoetherDerivation.CenteredDefect
 import LeanNoetherDerivation.NativeBalance
 import LeanNoetherDerivation.Continuity
+import LeanNoetherDerivation.GlobalConservation
+import LeanNoetherDerivation.MomentBalance
+import LeanNoetherDerivation.ContinuousEnergy
+import LeanNoetherDerivation.ContinuumLimit
 import LeanNoetherDerivation.Audit
 import LeanNoetherDerivation.Variational
 import LeanNoetherDerivation.PathBounds

@@ -1,12 +1,16 @@
 module
 
-public import LeanNoetherDerivation.Continuity
+public import LeanNoetherDerivation.GlobalConservation
+public import LeanNoetherDerivation.MomentBalance
+public import LeanNoetherDerivation.ContinuousEnergy
+public import LeanNoetherDerivation.ContinuumLimit
 
 @[expose] public section
 
 namespace LeanNoether
 
 open LeanDirac
+open Filter Topology
 
 variable {Site : Type} [Fintype Site]
 
@@ -50,5 +54,39 @@ theorem noether_current_pair_cancels
     c19BondCurrent geometry state edge +
       c19BondCurrent geometry state (reverseC19Edge geometry edge) = 0 := by
   exact c19_current_reverse_pair geometry state edge
+
+theorem noether_global_balance_certificate
+    (geometry : C19Lattice Site) (state : State Site)
+    (h : ℝ) (charge : Site → ℝ) (inside : finiteRegion Site) :
+    (∑ site : Site, divergence geometry state site) = 0 ∧
+      (∑ site : Site, chargeUpdate geometry state h charge site) =
+        (∑ site : Site, charge site) ∧
+      regionChargeRate geometry state inside =
+        -regionFlux geometry state inside := by
+  refine ⟨sum_divergence_zero geometry state,
+    global_charge_conserved geometry state h charge, ?_⟩
+  exact finite_region_charge_rate_eq_neg_flux geometry state inside
+
+theorem noether_first_moment_certificate
+    (geometry : C19Lattice Site) (state : State Site)
+    (position charge : Site → ℝ) (h : ℝ) :
+    chargeMoment position (chargeUpdate geometry state h charge) -
+      chargeMoment position charge =
+        h * positionBondMoment geometry state position := by
+  exact charge_moment_update_balance geometry state position charge h
+
+theorem noether_continuous_power_certificate [Fintype Site]
+    (v a : Coordinate Site) (potentialRate : ℝ)
+    (heuler : potentialRate = -dot a v) :
+    continuousPowerResidual v a potentialRate = 0 := by
+  exact continuousPowerResidual_zero_of_euler_lagrange v a potentialRate heuler
+
+theorem noether_continuum_transfer_certificate
+    {left right : ℕ → ℝ} {leftLimit rightLimit : ℝ}
+    (hexact : ∀ n, left n = right n)
+    (hleft : Tendsto left atTop (𝓝 leftLimit))
+    (hright : Tendsto right atTop (𝓝 rightLimit)) :
+    leftLimit = rightLimit := by
+  exact continuum_limit_of_exact_balance hexact hleft hright
 
 end LeanNoether

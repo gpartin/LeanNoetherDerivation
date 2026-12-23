@@ -12,10 +12,13 @@ should be one-to-one with this repository and should import C19Core only.
 Consumers may later import its balance identities; no consumer is required for
 the card’s correctness.
 
-The current source proves finite v40.5 algebraic balance identities and keeps
-the nonlinear centered-update defect explicit. It does not claim global
-Hamiltonian conservation, continuum Noether closure, Newton, or physical
-charge. A LeanPool submission must use a clean checkout and the Git-pinned
-lakefile; no local path dependency or `.lake` cache belongs in the submission.
+The current source proves finite v40.5 algebraic balance identities, exact
+reverse-edge/global and finite-region phase-current balance, an exact discrete
+first-moment law, and conditional continuous-time/continuum-transfer
+interfaces. It keeps the nonlinear centered-update defect explicit. It does
+not claim exact nonlinear-Verlet Hamiltonian conservation, a full continuum
+stress-energy tensor, Newton, or physical charge. A LeanPool submission must
+use a clean checkout and the Git-pinned lakefile; no local path dependency or
+`.lake` cache belongs in the submission.
 
 Submission remains gated on owner review of the public repository and card.

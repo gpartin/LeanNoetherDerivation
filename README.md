@@ -12,13 +12,21 @@ formalizes:
 - an antisymmetric phase-pair bond current on directed C19 bonds;
 - a local charge-update continuity residual;
 - finite-region flux notation and first-moment interfaces;
-- an explicit centered-update energy defect and a finite-horizon bound.
+- an explicit centered-update energy defect and a finite-horizon bound;
 - finite-path residual aggregation with an explicit uniform bound.
+- exact reverse-edge cancellation on a finite closed C19 lattice;
+- global charge-update conservation and finite-region flux balance;
+- an exact discrete first-moment/translation balance for observer-supplied
+  site coordinates;
+- a conditional continuous-time power identity and a conditional theorem for
+  transferring exact finite balances to convergent continuum limits.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 exactly. The current is a native phase-pair readout, not automatically physical
-electric charge. Global conservation, stress-energy, continuum limits, Newton,
-and physical particle interpretations remain open gates.
+electric charge. The new global and regional statements are finite algebraic
+identities for that readout. A full stress-energy tensor, convergence of the
+native action to a continuum theory, Newton, and physical particle
+interpretations remain open gates.
 
 ## Reproduce
 
@@ -36,6 +44,10 @@ depend on this project later, but this project does not depend on them.
 
 ## Claim boundary
 
-The highest verified result is `LeanNoether.noether_release_certificate`.
-It is a finite-lattice mathematical balance certificate, not a completed
-Noether theorem for the continuum and not a claim of experimental physics.
+The highest verified interfaces are
+`LeanNoether.noether_global_balance_certificate`,
+`LeanNoether.noether_first_moment_certificate`,
+`LeanNoether.noether_continuous_power_certificate`, and
+`LeanNoether.noether_continuum_transfer_certificate`. They are finite-lattice
+identities plus explicitly conditional bridges, not a completed Noether
+theorem for the continuum and not a claim of experimental physics.

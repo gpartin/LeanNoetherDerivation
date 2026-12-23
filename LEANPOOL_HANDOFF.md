@@ -1,0 +1,21 @@
+# LeanPool handoff (not submitted)
+
+Proposed project card: **C19Noether**
+
+Repository: `gpartin/LeanNoetherDerivation`
+
+Dependency: `gpartin/C19Core` at commit
+`0bf8f898a7d44ce08b3eb03e52262fed489e6a40`.
+
+This is a new project, not a port of Newton/Klein–Gordon/Dirac. Its card
+should be one-to-one with this repository and should import C19Core only.
+Consumers may later import its balance identities; no consumer is required for
+the card’s correctness.
+
+The current source proves finite v40.5 algebraic balance identities and keeps
+the nonlinear centered-update defect explicit. It does not claim global
+Hamiltonian conservation, continuum Noether closure, Newton, or physical
+charge. A LeanPool submission must use a clean checkout and the Git-pinned
+lakefile; no local path dependency or `.lake` cache belongs in the submission.
+
+Submission remains gated on owner review of the public repository and card.

@@ -1,0 +1,21 @@
+{
+  "version": "1.3.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "url": "https://github.com/gpartin/C19Core.git",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "0bf8f898a7d44ce08b3eb03e52262fed489e6a40",
+      "name": "C19Core",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "0bf8f898a7d44ce08b3eb03e52262fed489e6a40",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "LeanNoetherDerivation",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}

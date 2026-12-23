@@ -110,4 +110,56 @@ theorem noether_centered_energy_certificate
     centeredDefect U h old now a = -h ^ 2 * normSq a := by
   exact centered_path_energy_conserved_iff U h hh old now a
 
+/-! A single finite certificate collecting the action-level Noether balances.
+It is deliberately named finite: it does not assert a continuum stress tensor
+or an unconditional discrete-time Hamiltonian invariant. -/
+
+structure FiniteNoetherCertificate (Site : Type) [Fintype Site] : Prop where
+  globalPhase : ∀ (geometry : C19Lattice Site) (state : State Site)
+    (h : ℝ) (charge : Site → ℝ),
+    (∑ site : Site, divergence geometry state site) = 0 ∧
+      (∑ site : Site, chargeUpdate geometry state h charge site) =
+        (∑ site : Site, charge site)
+  finiteRegion : ∀ (geometry : C19Lattice Site) (state : State Site)
+    (inside : finiteRegion Site),
+    regionChargeRate geometry state inside =
+      -regionFlux geometry state inside
+  firstMoment : ∀ (geometry : C19Lattice Site) (state : State Site)
+    (position charge : Site → ℝ) (h : ℝ),
+    chargeMoment position (chargeUpdate geometry state h charge) -
+      chargeMoment position charge =
+        h * positionBondMoment geometry state position
+  actionPair : ∀ (state : State Site) (velocity : Velocity Site)
+    (geometry : C19Lattice Site),
+    nativeLagrangian state velocity geometry =
+        LeanDirac.kinetic chiKineticNormalization velocity -
+          substrateC19Potential chi0 state geometry ∧
+      nativeEnergy state velocity geometry =
+        LeanDirac.kinetic chiKineticNormalization velocity +
+          substrateC19Potential chi0 state geometry
+  centeredEnergy : ∀ (U : Coordinate Site → ℝ) (h : ℝ)
+    (old now a : Coordinate Site), h ≠ 0 →
+      (pathEnergy U (centeredPosition h old now a)
+          (centeredVelocity h now (centeredPosition h old now a)) =
+        pathEnergy U now (centeredVelocity h old now) ↔
+      centeredDefect U h old now a = -h ^ 2 * normSq a)
+
+theorem finite_noether_certificate : FiniteNoetherCertificate Site where
+  globalPhase := by
+    intro geometry state h charge
+    exact ⟨sum_divergence_zero geometry state,
+      global_charge_conserved geometry state h charge⟩
+  finiteRegion := by
+    intro geometry state inside
+    exact finite_region_charge_rate_eq_neg_flux geometry state inside
+  firstMoment := by
+    intro geometry state position charge h
+    exact charge_moment_update_balance geometry state position charge h
+  actionPair := by
+    intro state velocity geometry
+    exact native_action_pair state velocity geometry
+  centeredEnergy := by
+    intro U h old now a hh
+    exact centered_path_energy_conserved_iff U h hh old now a
+
 end LeanNoether

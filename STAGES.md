@@ -90,6 +90,14 @@ stress/energy-momentum tensor is not. Such a tensor requires an additional
 choice of continuum scaling and a proof of convergence of the moment/current
 readouts. It is intentionally not invented as a cube-level register.
 
+## Stage 11 — integrated finite Noether certificate — PASS (finite/scoped)
+
+`Audit.lean` packages the action pair, global phase balance, finite-region
+flux balance, first-moment balance, and the exact centered-step conservation
+condition in `FiniteNoetherCertificate`. This proves a finite discrete
+Noether-style balance certificate. It does not by itself provide a continuum
+stress tensor or physical interpretation.
+
 ## Open gates
 
 - Derive a translation generator/stress tensor after fixing an operational

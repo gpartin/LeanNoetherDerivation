@@ -22,6 +22,7 @@ formalizes:
   transferring exact finite balances to convergent continuum limits.
 - the explicit v40.5 Lagrangian/Hamiltonian pair and the exact centered-step
   Hamiltonian increment/conservation condition.
+- a single `FiniteNoetherCertificate` collecting the proven finite balances.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 unconditionally: `ActionBalance.lean` proves the exact increment and shows
@@ -54,4 +55,6 @@ The highest verified interfaces are
 `LeanNoether.noether_continuous_power_certificate`, and
 `LeanNoether.noether_continuum_transfer_certificate`. They are finite-lattice
 identities plus explicitly conditional bridges, not a completed Noether
-theorem for the continuum and not a claim of experimental physics.
+theorem for the continuum. The integrated
+`LeanNoether.finite_noether_certificate` is a finite discrete Noether-style
+certificate; it is not a claim of experimental physics.

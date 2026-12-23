@@ -68,6 +68,14 @@ derivative is constant. This is the continuous-time action result. It does
 not promote the centered nonlinear update to an exactly energy-conserving
 integrator; its discrete defect remains the result in Stage 2.
 
+## Stage 8a — explicit v40.5 action pair and centered Hamiltonian condition — PASS
+
+`ActionBalance.lean` exposes the locked v40.5 Lagrangian as `L = T - U` and
+the Hamiltonian as `H = T + U`. It also proves the exact one-step Hamiltonian
+increment for the centered update. Exact discrete conservation is equivalent
+to the work residual being `-h^2 * normSq acceleration`; a zero work residual
+alone is not sufficient.
+
 ## Stage 9 — continuum transfer — PASS (conditional theorem)
 
 `ContinuumLimit.lean` proves that an exact family of finite balance identities
@@ -84,8 +92,6 @@ readouts. It is intentionally not invented as a cube-level register.
 
 ## Open gates
 
-- Compute the full v40.5 Euler–Lagrange derivative for the concrete nonlinear
-  action and connect it to an actual continuous-time solution.
 - Derive a translation generator/stress tensor after fixing an operational
   ruler and proving the required continuum convergence.
 - Establish physical charge, continuum units, and sector identifications only

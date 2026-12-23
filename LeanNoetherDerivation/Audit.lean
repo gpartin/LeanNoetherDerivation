@@ -4,6 +4,7 @@ public import LeanNoetherDerivation.GlobalConservation
 public import LeanNoetherDerivation.MomentBalance
 public import LeanNoetherDerivation.ContinuousEnergy
 public import LeanNoetherDerivation.ContinuumLimit
+public import LeanNoetherDerivation.ActionBalance
 
 @[expose] public section
 
@@ -88,5 +89,25 @@ theorem noether_continuum_transfer_certificate
     (hright : Tendsto right atTop (𝓝 rightLimit)) :
     leftLimit = rightLimit := by
   exact continuum_limit_of_exact_balance hexact hleft hright
+
+theorem noether_action_pair_certificate
+    (state : State Site) (velocity : Velocity Site)
+    (geometry : C19Lattice Site) :
+    nativeLagrangian state velocity geometry =
+        LeanDirac.kinetic chiKineticNormalization velocity -
+          substrateC19Potential chi0 state geometry ∧
+      nativeEnergy state velocity geometry =
+        LeanDirac.kinetic chiKineticNormalization velocity +
+          substrateC19Potential chi0 state geometry := by
+  exact native_action_pair state velocity geometry
+
+theorem noether_centered_energy_certificate
+    (U : Coordinate Site → ℝ) (h : ℝ) (hh : h ≠ 0)
+    (old now a : Coordinate Site) :
+    pathEnergy U (centeredPosition h old now a)
+        (centeredVelocity h now (centeredPosition h old now a)) =
+      pathEnergy U now (centeredVelocity h old now) ↔
+    centeredDefect U h old now a = -h ^ 2 * normSq a := by
+  exact centered_path_energy_conserved_iff U h hh old now a
 
 end LeanNoether

@@ -20,12 +20,16 @@ formalizes:
   site coordinates;
 - a conditional continuous-time power identity and a conditional theorem for
   transferring exact finite balances to convergent continuum limits.
+- the explicit v40.5 Lagrangian/Hamiltonian pair and the exact centered-step
+  Hamiltonian increment/conservation condition.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
-exactly. The current is a native phase-pair readout, not automatically physical
-electric charge. The new global and regional statements are finite algebraic
-identities for that readout. A full stress-energy tensor, convergence of the
-native action to a continuum theory, Newton, and physical particle
+unconditionally: `ActionBalance.lean` proves the exact increment and shows
+that conservation requires the centered work residual to equal
+`-h^2 * normSq acceleration`. The current is a native phase-pair readout, not
+automatically physical electric charge. The new global and regional statements
+are finite algebraic identities for that readout. A full stress-energy tensor,
+convergence of the native action to a continuum theory, and physical particle
 interpretations remain open gates.
 
 ## Reproduce

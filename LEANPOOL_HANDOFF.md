@@ -15,9 +15,11 @@ the card’s correctness.
 The current source proves finite v40.5 algebraic balance identities, exact
 reverse-edge/global and finite-region phase-current balance, an exact discrete
 first-moment law, and conditional continuous-time/continuum-transfer
-interfaces. It keeps the nonlinear centered-update defect explicit. It does
-not claim exact nonlinear-Verlet Hamiltonian conservation, a full continuum
-stress-energy tensor, Newton, or physical charge. A LeanPool submission must
+interfaces. It also exposes the v40.5 Lagrangian/Hamiltonian pair and the exact
+centered-step Hamiltonian increment/conservation condition. It keeps the
+nonlinear centered-update defect explicit and does not claim unconditional
+nonlinear-Verlet Hamiltonian conservation, a full continuum stress-energy
+tensor, Newton, or physical charge. A LeanPool submission must
 use a clean checkout and the Git-pinned lakefile; no local path dependency or
 `.lake` cache belongs in the submission.
 

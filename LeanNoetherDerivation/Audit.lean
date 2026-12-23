@@ -7,6 +7,8 @@ public import LeanNoetherDerivation.ContinuumLimit
 public import LeanNoetherDerivation.ActionBalance
 public import LeanNoetherDerivation.ContinuumStress
 public import LeanNoetherDerivation.StressEnergyEmergence
+public import LeanNoetherDerivation.Symmetry
+public import LeanNoetherDerivation.NoetherTheorem
 
 @[expose] public section
 
@@ -188,5 +190,24 @@ theorem noether_native_block_flux_certificate
       d = -(∑ c, blockFlux p q v bond b c)) ∧
       (∑ b, ∑ c, blockFlux p q v bond b c = 0) := by
   exact action_derived_block_flux_balance p q v bond
+
+theorem noether_v40_5_phase_action_certificate
+    [Fintype Site] [Fintype Edge]
+    (chi0Value B : ℝ) (zPsi zChi : ℂ)
+    (hzPsi : Complex.normSq zPsi = 1) (hzChi : Complex.normSq zChi = 1)
+    (s : State Site) (v : Velocity Site) (bond : Edge → Bond Site) :
+    substrateLagrangian chi0Value B (phaseState zPsi zChi s)
+      (phaseVelocity zPsi zChi v) bond =
+      substrateLagrangian chi0Value B s v bond := by
+  exact substrateC19Lagrangian_phase_invariant chi0Value B zPsi zChi
+    hzPsi hzChi s v bond
+
+theorem noether_canonical_current_certificate
+    {I : Type} [Fintype I]
+    (p xi pDot xiDot : ℝ → Coordinate I)
+    (hdiff : Differentiable ℝ (fun s => canonicalPair (p s) (xi s)))
+    (hderiv : ∀ t, HasDerivAt (fun s => canonicalPair (p s) (xi s)) 0 t) :
+    ∀ s t, canonicalPair (p s) (xi s) = canonicalPair (p t) (xi t) := by
+  exact noether_current_conserved p xi pDot xiDot hdiff hderiv
 
 end LeanNoether

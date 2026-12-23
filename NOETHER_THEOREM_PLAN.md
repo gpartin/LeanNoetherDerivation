@@ -61,7 +61,7 @@ coordinate-wise real/imaginary variation definitions. The proof interface must
 represent complex fields as real coordinates so that no unproved complex
 derivative convention enters the theorem.
 
-### Stage 2 — enumerate candidate symmetries — REQUIRED, OPEN
+### Stage 2 — enumerate candidate symmetries — PASS (global phase)
 
 Define transformations and prove their domains before deriving any current:
 
@@ -71,11 +71,22 @@ Define transformations and prove their domains before deriving any current:
 4. finite C19 graph automorphisms that preserve bond endpoints and weights;
 5. spatial translations only after a periodic-lattice action is declared.
 
-For each transformation prove that the complete V40.5 Lagrangian is unchanged,
+`Symmetry.lean` now proves that the complete V40.5 Lagrangian is unchanged for
+independent unit-modulus global rotations of `Psi` and `chi`, including the
+local potential, directed exterior-area bonds, chi spring, and both kinetic
+terms. The remaining graph-automorphism and periodic-translation variants are
+separate symmetry instances, not assumptions of the phase theorem.
+
+For each additional transformation prove that the complete V40.5 Lagrangian is unchanged,
 including the local potential, directed exterior-area bonds, and direct chi
 spring. A symmetry is not accepted merely because one term is invariant.
 
-### Stage 3 — infinitesimal generators — REQUIRED, OPEN
+### Stage 3 — infinitesimal generators — PASS (generic interface), OPEN (V40.5 instantiation)
+
+`NoetherTheorem.lean` proves the finite-coordinate derivative identity for a
+canonical pairing of momentum and generator. The V40.5-specific exponential
+phase generator and its real-coordinate derivative still need to be connected
+to this interface.
 
 Represent each continuous generator as a real tangent vector on the full
 `Psi, chi` configuration. Prove the derivative at parameter zero of the
@@ -83,7 +94,12 @@ transformed action is zero. This stage produces the exact generator and the
 canonical momentum pairing; it must not use a prepared background or a fitted
 direction.
 
-### Stage 4 — Euler--Lagrange residual and canonical momentum — REQUIRED, OPEN
+### Stage 4 — Euler--Lagrange residual and canonical momentum — PARTIAL
+
+The real-coordinate variation and native acceleration are available upstream,
+and the generic residual-to-current contraction is proved. The missing item is
+an explicit `V40.5CanonicalMomentum` structure identifying every real/imaginary
+velocity coordinate with the derivative of the complete action.
 
 Define the finite-dimensional Euler--Lagrange residual from the same action and
 the canonical momentum `p = partial L / partial qDot`. Prove the chain-rule
@@ -91,7 +107,14 @@ identity that contracts the residual with a generator. On an on-shell path,
 the residual term vanishes. This is the bridge that turns action invariance
 into a conservation theorem.
 
-### Stage 5 — global phase Noether theorem — REQUIRED, OPEN
+### Stage 5 — global phase Noether theorem — PARTIAL
+
+The generic conservation theorem is proved in `NoetherTheorem.lean`, and the
+global phase action symmetry is proved in `Symmetry.lean`. The remaining
+V40.5-specific work is to instantiate the canonical momentum and prove the
+Euler--Lagrange phase contraction for the native acceleration. Until that is
+done, the phase-pair readout remains a candidate current rather than a proved
+Noether charge.
 
 For each proved global phase symmetry, define
 

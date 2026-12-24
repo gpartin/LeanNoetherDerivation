@@ -6,4 +6,5 @@ name = "LeanNoetherDerivation"
 
 [[require]]
 name = "C19Core"
-path = "../../Core/C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "08d4e14fc0b26857a08f631224cb58794a5abeae"

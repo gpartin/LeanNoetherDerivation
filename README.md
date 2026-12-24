@@ -52,12 +52,8 @@ lake update
 lake build
 ```
 
-The local integration currently uses the sibling C19Core checkout at commit
-`c5d82485f2fa01bc00cbea40fa033fe6f7405cb3` through a path dependency. Before
-publishing this consumer, replace that local path with the corresponding
-public Git pin after the C19Core commit is pushed. The source is intentionally
-kept one-way: `C19Core -> LeanNoetherDerivation`; other sector repositories may
-depend on this project later, but this project does not depend on them.
+The public Lake manifest pins C19Core to `08d4e14fc0b26857a08f631224cb58794a5abeae`.
+The dependency is one-way from this derivation to C19Core.
 
 ## Claim boundary
 

@@ -27,15 +27,21 @@ formalizes:
   stress-energy divergence-free limit interface.
 - exact C19Core coarse-grained regional energy, interface-power, and centered
   balance adapters, plus an action-backed stress-energy family wrapper.
+- the V40.5 global phase symmetry, its real-coordinate canonical kinetic
+  momentum, and the zero phase contraction of the complete potential;
+- the resulting global-phase Noether conservation theorem for differentiable
+  Euler--Lagrange trajectories.
 
 The centered update is not claimed to conserve the nonlinear Hamiltonian
 unconditionally: `ActionBalance.lean` proves the exact increment and shows
 that conservation requires the centered work residual to equal
 `-h^2 * normSq acceleration`. The current is a native phase-pair readout, not
-automatically physical electric charge. The new global and regional statements
-are finite algebraic identities for that readout. A full stress-energy tensor,
-convergence of the native action to a continuum theory, and physical particle
-interpretations remain open gates.
+automatically physical electric charge. The global-phase Noether result is an
+action-level theorem conditional on the standard Euler--Lagrange trajectory
+interface. It does not claim that the conserved quantity is measured electric
+charge. A full spatial stress-energy tensor, convergence of the native action
+to a continuum theory, and physical particle interpretations remain open
+gates.
 
 ## Reproduce
 
@@ -55,13 +61,16 @@ depend on this project later, but this project does not depend on them.
 
 ## Claim boundary
 
-The highest verified interfaces are
+The highest verified interfaces include
+`LeanNoether.noether_v40_5_phase_lagrangian_variation_certificate`,
+`LeanNoether.noether_canonical_current_certificate`,
 `LeanNoether.noether_global_balance_certificate`,
 `LeanNoether.noether_first_moment_certificate`,
 `LeanNoether.noether_continuous_power_certificate`, and
-`LeanNoether.noether_continuum_transfer_certificate`. They are finite-lattice
-identities plus explicitly conditional bridges, not a completed Noether
-theorem for the continuum. The integrated
+`LeanNoether.noether_continuum_transfer_certificate`. Together they establish
+the finite V40.5 global-phase Noether theorem at the action/on-shell
+interface; they do not establish a continuum Noether theorem or a physical
+charge identification. The integrated
 `LeanNoether.finite_noether_certificate` is a finite discrete Noether-style
 certificate. `ContinuumStress.lean` proves the corresponding continuum
 divergence statement when a declared scaled tensor family has exact discrete

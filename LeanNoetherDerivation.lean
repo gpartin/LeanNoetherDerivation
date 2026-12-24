@@ -15,6 +15,7 @@ import LeanNoetherDerivation.ActionBalance
 import LeanNoetherDerivation.ContinuumStress
 import LeanNoetherDerivation.CoarseGrainingBridge
 import LeanNoetherDerivation.StressEnergyEmergence
+import LeanNoetherDerivation.TranslationBalance
 import LeanNoetherDerivation.Symmetry
 import LeanNoetherDerivation.NoetherTheorem
 import LeanNoetherDerivation.CanonicalMomentum

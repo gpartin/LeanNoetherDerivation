@@ -89,12 +89,17 @@ has equal limits whenever both sides converge. It is a reusable limit bridge,
 not a proof that the v40.5 lattice has the required convergence, operational
 units, or a continuum stress tensor.
 
-## Stage 10 — translation/stress-energy boundary — PARTIAL
+## Stage 10 — translation/stress-energy boundary — PARTIAL (finite interface strengthened)
 
 The exact first-moment law is now proven, but a full translation generator or
 stress/energy-momentum tensor is not. Such a tensor requires an additional
 choice of continuum scaling and a proof of convergence of the moment/current
 readouts. It is intentionally not invented as a cube-level register.
+
+`TranslationBalance.lean` now defines the explicit block-coordinate
+translation flux and proves its antisymmetric pair identity, including the
+zero result for a constant coordinate readout. The continuum and operational
+scaling obligations remain open.
 
 ## Stage 11 — integrated finite Noether certificate — PASS (finite/scoped)
 

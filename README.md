@@ -79,3 +79,12 @@ family's energy readout to C19Core's action-derived regional energy and
 exposes the exact interface-power identities. It does not silently
 manufacture the spatial tensor, convergence family, or claim experimental
 physics.
+
+## Spatial-translation extension
+
+`TranslationBalance.lean` adds the next reusable balance layer without adding
+any field or force law. For an explicit block-coordinate readout it defines
+the translation flux and proves the exact antisymmetric pair identity for the
+first spatial moment. Constant coordinate readouts have zero translation
+flux. This is a finite action-derived interface for later stress/momentum
+work; it is not yet a continuum tensor or a physical momentum identification.

@@ -7,3 +7,5 @@ Reproduce the manuscript with pdflatex (two passes). The manuscript describes
 specific public source snapshots and LeanPool submission/acceptance status.
 
 Published manuscript: [Exact phase-link conservation from a finite two-field lattice action: A machine-checked discrete Noether theorem](https://doi.org/10.5281/zenodo.25642143).
+
+Zenodo publication version: 1.0.

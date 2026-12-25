@@ -10,3 +10,17 @@ repository-code: "https://github.com/gpartin/LeanNoetherDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+
+preferred-citation:
+  type: report
+  title: "Exact phase-link conservation from a finite two-field lattice action: A machine-checked discrete Noether theorem"
+  authors:
+    - family-names: "Partin"
+      given-names: "Greg"
+      orcid: "https://orcid.org/0009-0004-0327-6528"
+  year: 2026
+  doi: "10.5281/zenodo.25642143"
+  url: "https://doi.org/10.5281/zenodo.25642143"
+  publisher:
+    name: "Zenodo"
+  version: "1.0"

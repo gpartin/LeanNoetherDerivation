@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cc}[1]{\overline{#1}}
+\newcommand{\sha}[1]{\allowbreak\texttt{\footnotesize #1}\allowbreak}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\author{Greg D. Partin\\Emergent Physics Lab\\
+\small \href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{December 25, 2026}
+\title{Exact phase-link conservation from a finite two-field lattice action\\
+\large A machine-checked discrete Noether theorem}
+\begin{document}\maketitle
+\begin{abstract}
+The C19 substrate action on a finite complex-valued lattice has two independent global phase symmetries. The real-coordinate canonical kinetic momentum is derived from the velocity-dependent Lagrangian, and contraction of the complete potential variation with either phase generator vanishes. For every nonzero time step satisfying the centered two-field Euler--Lagrange equation in all directions, the incoming and outgoing canonical phase-link charges agree separately for the matter and substrate fields. The result, formalized in Lean 4 and accepted by LeanPool, includes the full radial, density, area, and spring energies. It does not identify the conserved quantities with measured electric charge, nor claim unconditional energy conservation of the nonlinear centered scheme or continuum convergence.
+\end{abstract}
+\textbf{Keywords:} Noether theorem; phase symmetry; variational dynamics; finite differences; C19 lattice; Lean.
+
+\section{Finite substrate action}
+Let $X$ be a finite set of sites and $\mathcal E$ a finite directed bond set with source, target and real weight $w_e$. On a C19 cubic lattice the six face displacements have weight two, the twelve edge displacements weight one, and body diagonals are omitted. Every site has two complex three-component fields $\Psi_x,\chi_x$. Put $\rho_F=\norm F^2$ and $W_x=\chi_x\wedge\Psi_x$ with wedge components ordered $(01,02,12)$. In the normalized native model $\chi_0=\kappa=19$ and the relative kinetic weight $B=1$. The action permits a general kinetic weight in the conservation theorem. Its kinetic term is
+\begin{equation}
+ T(v)=\frac12\sum_{x\in X}\big(\norm{v_{\Psi,x}}^2+B\norm{v_{\chi,x}}^2\big).
+\end{equation}
+The complete potential is
+\begin{align}
+ U(q)={}&\sum_{x\in X}\left[
+ \frac{(\rho_\chi(x)-\chi_0^2)^6}{4\chi_0^8}
+ +\frac{\rho_\chi(x)\rho_\Psi(x)}2+\frac{\rho_\Psi(x)^2}4\right]\nonumber\\
+ &+\sum_{e=(x,y)\in\mathcal E}\frac{w_e}{2\chi_0^2}\norm{W_x-W_y}^2
+   +\sum_{e=(x,y)\in\mathcal E}\frac{w_e}{2}\norm{\chi_x-\chi_y}^2 .
+\end{align}
+The directed-bond convention is important. Both orientations may be included; no unstated factor of two is removed. The Lagrangian is $L(q,v)=T(v)-U(q)$ and Hamiltonian $H(q,v)=T(v)+U(q)$. The two finite state variables and their variation directions are those of the source action, not particle labels or externally imposed conserved densities.
+
+For a real time step $h\ne0$, take three consecutive states $q_-,q,q_+$ with $q=(\Psi,\chi)$. Define the centered acceleration
+\begin{equation}
+ a=\frac{q_+-2q+q_-}{h^2}.
+\end{equation}
+The full centered Euler--Lagrange condition used by the certificate is a weak equation in every real-coordinate direction $\delta q$,
+\begin{equation}
+ P_B(a;\delta q)=-D U(q)[\delta q],
+ \label{eq:weak}
+\end{equation}
+where the momentum pairing is derived below. The weak form does not presume a solution exists for arbitrary initial data in an arbitrary bond geometry; the conservation conclusion holds for every triple satisfying it. When the weights are normalized and the bonds are C19, the corresponding native centered site equations are explicitly
+\begin{align}
+ \Psi_+&=2\Psi-\Psi_- -h^2\left[(\rho_\Psi+\rho_\chi)\Psi+
+ \frac{2}{361} A_\chi^\dagger LW\right],\\
+ \chi_+&=2\chi-\chi_- -h^2\left[
+ \left(\rho_\Psi+\frac{3(\rho_\chi-361)^5}{19^8}\right)\chi
+ -\frac{2}{361} A_\Psi^\dagger LW+2L\chi\right],
+\end{align}
+where $(Lf)_x=\sum_d w_d(f_x-f_{x+d})$, $A_cu=c\wedge u$ and $A_c^\dagger$ is its Hermitian adjoint. The finite conservation theorem uses Eq.~\eqref{eq:weak} rather than this special case.
+
+\section{Independent phase symmetries and their derivatives}
+For constant angles $\alpha,\beta$, rotate the fields and velocities as
+\begin{equation}
+ (\Psi,\chi;v_\Psi,v_\chi)\mapsto
+ (e^{i\alpha}\Psi,e^{i\beta}\chi;e^{i\alpha}v_\Psi,e^{i\beta}v_\chi).
+\end{equation}
+Each density and each kinetic norm is unchanged. The wedge transforms as $W_x\mapsto e^{i(\alpha+\beta)}W_x$, so every directed area difference has the same common phase and unchanged norm. The $\chi$ spring differences acquire only $e^{i\beta}$. Thus both independent global rotations preserve each action term, for any finite bond set. No gauge field or local phase transformation is being introduced.
+
+The independent infinitesimal generators are $g_\Psi(q)=(i\Psi,0)$ and $g_\chi(q)=(0,i\chi)$. The source proves the directional contractions explicitly, including all area and spring terms:
+\begin{equation}
+ DU(q)[g_\Psi(q)]=DU(q)[g_\chi(q)]=0.
+\end{equation}
+Consequently the full Lagrangian has zero variation along simultaneous phase rotations of the fields and corresponding velocities; the individual potential identities are what allow the separate link conservation laws. Local phase rotations do not generally preserve bond differences. The symmetry is global, not a derivation of local electromagnetic gauge invariance.
+
+Differentiating the actual kinetic energy with respect to a velocity direction $u=(u_\Psi,u_\chi)$ gives the real-coordinate canonical momentum
+\begin{equation}
+ P_B(v;u)=
+ \sum_x\operatorname{Re}\langle v_{\Psi,x},u_{\Psi,x}\rangle+
+ B\sum_x\operatorname{Re}\langle v_{\chi,x},u_{\chi,x}\rangle ,
+\end{equation}
+with complex inner product $\langle v,u\rangle=\sum_j\cc{v_j}u_j$.
+This is not an assigned particle density: it is the derivative $D_vT(v)[u]$.
+
+\section{Discrete Noether charge on a time link}
+Define the real antisymmetric phase pairing
+\begin{equation}
+ J(F,G)=\sum_{x,j}\operatorname{Im}(\cc{F_{x,j}}G_{x,j}).
+\end{equation}
+It is real-bilinear and $J(G,F)=-J(F,G)$, hence $J(F,F)=0$. The incoming pair of canonical phase-link charges is
+\begin{equation}
+ Q(q_-,q)=\left(\frac{J(\Psi_-,\Psi)}{h},
+ \frac{B J(\chi_-,\chi)}{h}\right).
+ \label{eq:q}
+\end{equation}
+These are precisely the two kinetic momenta paired with the phase tangents at the arrival state, using backward link velocity $(q-q_-)/h$. They are not the same as the on-site squared magnitudes.
+
+Take $\delta q=g_\Psi(q)$ in Eq.~\eqref{eq:weak}. By the zero potential contraction,
+\begin{equation}
+ 0=\operatorname{Re}\sum_x
+ \left\langle\frac{\Psi_+-2\Psi+\Psi_-}{h^2},i\Psi\right\rangle
+ =\frac{J(\Psi,\Psi_+)-J(\Psi_-,\Psi)}{h^2}.
+\end{equation}
+The same calculation for $\chi$ gives $B(J(\chi,\chi_+)-J(\chi_-,\chi))/h^2=0$. Since $h\ne0$,
+\begin{equation}
+ \boxed{Q(q,q_+)=Q(q_-,q).}
+\end{equation}
+For any consecutive sequence satisfying the centered equation, induction gives exact charge equality on every adjacent time link. This proof does not demand $B\ne0$; at $B=0$ the weighted $\chi$ charge is trivially zero. In the physical model's nominated normalization, both weights are one.
+
+A simple one-component illustrative link, not an asserted full solution, takes $F_-=r$ and $F=r e^{i\theta}$ with real $r>0$. Then $J(F_-,F)=r^2\sin\theta$. Thus the conserved link reads signed phase advance weighted by amplitude. Constant or real-aligned inputs give zero phase pairing; magnitudes alone do not determine it.
+
+\section{Other finite balances are distinct}
+The broader standalone source also includes antisymmetric directed phase currents, finite-region and closed-lattice flux balance, first-moment identities with supplied coordinates and a centered-step energy defect. Reverse edges cancel for a closed finite lattice, which supports exact global balance for the corresponding defined current update. That result is distinct from selecting a physical electric charge observable.
+
+The centered nonlinear update is not asserted to conserve $H$ unconditionally: the source gives an explicit centered Hamiltonian increment/work residual, with exact conservation equivalent to a specified residual relation. The continuous-time power identity requires an on-shell differentiable trajectory, and the continuum stress-energy transfer requires an explicitly supplied scaling family with componentwise convergence. These should not be confused with the finite, exact phase-link certificate. In particular, an actual spacetime stress tensor and continuum Noether theorem do not follow from the finite proof alone.
+
+\section{Formal certificates and reproducibility}
+The accepted \href{https://github.com/LeanPool/lean-pool/pull/1512}{LeanPool PR 1512} records owner source \href{https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58}{\sha{7bdd61caab20f0116fbd420717b50109fb574e58}} and merge \sha{d18259286d6042423bbaa721335e3b1e53f37bfc}. The verified project card lists the following declarations, all in namespace \texttt{LeanNoether}:
+\begin{itemize}
+\item \texttt{substrate\_potential\_phase\_contraction\_zero}: zero potential variation, including radial, density, directed area and spring terms.
+\item \texttt{substrate\_lagrangian\_phase\_directional\_derivative\_zero}: complete action variation.
+\item \texttt{canonical\_momentum\_is\_kinetic\_directional\_derivative}: exact kinetic derivative in each real-coordinate direction.
+\item \texttt{phaseLinkCharge\_conserved}: separate $\Psi$ and weighted $\chi$ link conservation under Eq.~\eqref{eq:weak} and $h\ne0$.
+\end{itemize}
+In particular, \texttt{LeanPool/GlobalPhaseNoether/PhaseCharge.lean} defines \texttt{phaseLinkCharge}, \texttt{SatisfiesCenteredEquation}, and the conservation theorem. The accepted proof uses both \texttt{fieldPhaseTangent 1 0} and \texttt{fieldPhaseTangent 0 1}. It is not an inference from a merely common-phase symmetry.
+Clone \url{https://github.com/gpartin/LeanNoetherDerivation}, check out the cited revision, and use the pinned \texttt{lean-toolchain} and Lake manifest. Run \texttt{lake build}. The accepted downstream verification records \texttt{lake build LeanPool.GlobalPhaseNoether}, the challenge comparison, declaration lint, style and index checks. Production imports were checked for unfinished proofs. The accepted code is a separate MIT-source port with downstream license notices.
+
+\section{Conclusion}
+Noether's connection between variational symmetry and conserved quantities is established mathematics \cite{noether,discrete}. Here the specific contribution is an explicit action-level calculation for the full native two-field potential and exact canonical phase-charge preservation at finite time step. The global phase generators, weights and weak Euler--Lagrange premises are exposed in the machine-checked theorem. Physical charge identification and continuum dynamics remain separate research tasks.
+\section*{Acknowledgments and declaration}
+This research is human-directed and AI-assisted. AI assistants contributed Lean implementation, refactoring, proof port and manuscript preparation. The formal statements and pinned revisions define the mathematical claims. Independent review of physical applicability is invited. LeanPool verification is not experimental validation or journal peer review. No new experimental data are reported. This manuscript is licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0); the Lean software retains its separate MIT license.
+
+\begin{thebibliography}{9}
+\bibitem{noether} E. Noether, Invariante Variationsprobleme, \emph{Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen}, 235--257 (1918).
+\bibitem{discrete} J. E. Marsden and M. West, Discrete mechanics and variational integrators, \emph{Acta Numerica} 10, 357--514 (2001). \href{https://doi.org/10.1017/S096249290100006X}{doi:10.1017/S096249290100006X}.
+\bibitem{core} G. D. Partin, C19Core action. \url{https://github.com/gpartin/C19Core}.
+\bibitem{source} G. D. Partin, LeanNoetherDerivation source (2026). \url{https://github.com/gpartin/LeanNoetherDerivation/tree/7bdd61caab20f0116fbd420717b50109fb574e58}.
+\bibitem{pool} G. D. Partin, GlobalPhaseNoether project (2026). \url{https://github.com/LeanPool/lean-pool/blob/d18259286d6042423bbaa721335e3b1e53f37bfc/LeanPool/projects/global-phase-noether.yaml}.
+\end{thebibliography}
+\end{document}
+
+
+

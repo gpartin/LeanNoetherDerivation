@@ -16,6 +16,10 @@ jobs:
           build: false
           use-mathlib-cache: true
       - name: Build and audit the proofs
+        shell: bash
         run: |
           lake build
-          lake env leanchecker
+          lake env lean -DwarningAsError=true ProofAudit.lean | tee proof-audit.log
+          diff -u \
+            <(git ls-files LeanNoetherDerivation.lean 'LeanNoetherDerivation/*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort) \
+            <(sed -n 's/.* CHECKED_MODULE //p' proof-audit.log | sort)

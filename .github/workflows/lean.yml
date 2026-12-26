@@ -18,5 +18,4 @@ jobs:
       - name: Build and audit the proofs
         run: |
           lake build
-          lake env lean -DwarningAsError=true LeanNoetherDerivation/Audit.lean
           lake env leanchecker

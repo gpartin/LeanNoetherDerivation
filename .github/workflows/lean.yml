@@ -22,4 +22,4 @@ jobs:
           lake env lean -DwarningAsError=true ProofAudit.lean | tee proof-audit.log
           diff -u \
             <(git ls-files LeanNoetherDerivation.lean 'LeanNoetherDerivation/*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort) \
-            <(sed -n 's/.* CHECKED_MODULE //p' proof-audit.log | sort)
+            <(sed -n 's/^CHECKED_MODULE //p; s/^.*info: CHECKED_MODULE //p' proof-audit.log | sort)

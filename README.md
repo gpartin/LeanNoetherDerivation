@@ -90,3 +90,5 @@ work; it is not yet a continuum tensor or a physical momentum identification.
 [Exact phase-link conservation from a finite two-field lattice action](paper/C19_Noether.pdf) ([editable LaTeX source](paper/C19_Noether.tex)). The manuscript is licensed under CC BY-NC-ND 4.0; the Lean software retains its existing license.
 
 Published manuscript and citation: [DOI 10.5281/zenodo.25642143](https://doi.org/10.5281/zenodo.25642143).
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)

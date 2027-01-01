@@ -69,8 +69,8 @@ private theorem native_kinetic_differentiable :
     apply Differentiable.fun_sum
     intro i _
     exact coordinate_density_differentiable 1 i
-  simpa only [LeanDirac.kinetic, asVelocity, one_mul, div_eq_mul_inv] using
-    (hp.mul_const (2 : ℝ)⁻¹).add (hc.mul_const (2 : ℝ)⁻¹)
+  simp only [LeanDirac.kinetic, asVelocity, one_mul, div_eq_mul_inv]
+  exact Differentiable.fun_add (hp.mul_const (2 : ℝ)⁻¹) (hc.mul_const (2 : ℝ)⁻¹)
 
 private theorem native_site_differentiable (i : Site) :
     Differentiable ℝ (fun q : E Site => substrateSitePotential chi0 (asState q) i) := by
@@ -81,10 +81,11 @@ private theorem native_site_differentiable (i : Site) :
     (density (readComplex q 1 i) - chi0 ^ 2) ^ 6 / (4 * chi0 ^ 8) +
     density (readComplex q 1 i) * density (readComplex q 0 i) / 2 +
     density (readComplex q 0 i) ^ 2 / 4)
-  have hr := ((hc.sub_const (chi0^2)).pow 6).mul_const (4*chi0^8)⁻¹
-  have hi := (hc.mul hp).mul_const (2 : ℝ)⁻¹
-  have hm := (hp.pow 2).mul_const (4 : ℝ)⁻¹
-  simpa only [div_eq_mul_inv] using (hr.add hi).add hm
+  have hr := (Differentiable.fun_pow (hc.sub_const (chi0^2)) 6).mul_const (4*chi0^8)⁻¹
+  have hi := (Differentiable.fun_mul hc hp).mul_const (2 : ℝ)⁻¹
+  have hm := (Differentiable.fun_pow hp 2).mul_const (4 : ℝ)⁻¹
+  simp only [div_eq_mul_inv]
+  exact Differentiable.fun_add (Differentiable.fun_add hr hi) hm
 
 private theorem native_area_differentiable (e : Bond Site) :
     Differentiable ℝ (fun q : E Site => exteriorAreaBond chi0 (asState q) e) := by

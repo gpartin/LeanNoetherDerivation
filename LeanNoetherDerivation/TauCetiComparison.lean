@@ -51,15 +51,83 @@ theorem nativeL_normalized (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
   exact (normalized_substrate_action_uses_equal_grade_kinetic_weight
     (asState q) (asVelocity v) g).symm
 
-set_option maxHeartbeats 1000000 in
+private theorem coordinate_density_differentiable (b : Fin 2) (i : Site) :
+    Differentiable ℝ (fun x : E Site => density (readComplex x b i)) := by
+  unfold density
+  apply Differentiable.fun_sum
+  intro j _
+  simp [readComplex, Complex.normSq, Complex.mul_re, Complex.mul_im]
+  fun_prop
+
+private theorem native_kinetic_differentiable :
+    Differentiable ℝ (fun v : E Site => LeanDirac.kinetic 1 (asVelocity v)) := by
+  have hp : Differentiable ℝ (fun v : E Site => ∑ i, density (readComplex v 0 i)) := by
+    apply Differentiable.fun_sum
+    intro i _
+    exact coordinate_density_differentiable 0 i
+  have hc : Differentiable ℝ (fun v : E Site => ∑ i, density (readComplex v 1 i)) := by
+    apply Differentiable.fun_sum
+    intro i _
+    exact coordinate_density_differentiable 1 i
+  simp only [LeanDirac.kinetic, asVelocity, one_mul, div_eq_mul_inv]
+  exact Differentiable.fun_add (hp.mul_const (2 : ℝ)⁻¹) (hc.mul_const (2 : ℝ)⁻¹)
+
+private theorem native_site_differentiable (i : Site) :
+    Differentiable ℝ (fun q : E Site => substrateSitePotential chi0 (asState q) i) := by
+  have hp := coordinate_density_differentiable (Site := Site) 0 i
+  have hc := coordinate_density_differentiable (Site := Site) 1 i
+  unfold substrateSitePotential substrateRadialWell
+  change Differentiable ℝ (fun q : E Site =>
+    (density (readComplex q 1 i) - chi0 ^ 2) ^ 6 / (4 * chi0 ^ 8) +
+    density (readComplex q 1 i) * density (readComplex q 0 i) / 2 +
+    density (readComplex q 0 i) ^ 2 / 4)
+  have hr := (Differentiable.fun_pow (hc.sub_const (chi0^2)) 6).mul_const (4*chi0^8)⁻¹
+  have hi := (Differentiable.fun_mul hc hp).mul_const (2 : ℝ)⁻¹
+  have hm := (Differentiable.fun_pow hp 2).mul_const (4 : ℝ)⁻¹
+  simp only [div_eq_mul_inv]
+  exact Differentiable.fun_add (Differentiable.fun_add hr hi) hm
+
+private theorem native_area_differentiable (e : Bond Site) :
+    Differentiable ℝ (fun q : E Site => exteriorAreaBond chi0 (asState q) e) := by
+  unfold exteriorAreaBond
+  apply Differentiable.const_mul
+  unfold density
+  apply Differentiable.fun_sum
+  intro j _
+  fin_cases j <;> simp [asState, wedge, difference, readComplex,
+    Complex.normSq, Complex.mul_re, Complex.mul_im] <;> fun_prop
+
+private theorem native_spring_differentiable (e : Bond Site) :
+    Differentiable ℝ (fun q : E Site => substrateChiSpringBond (asState q) e) := by
+  unfold substrateChiSpringBond
+  apply Differentiable.const_mul
+  unfold density
+  apply Differentiable.fun_sum
+  intro j _
+  simp [asState, difference, readComplex, Complex.normSq, Complex.mul_re, Complex.mul_im]
+  fun_prop
+
+private theorem native_potential_differentiable (g : C19Lattice Site) :
+    Differentiable ℝ (fun q : E Site => substrateC19Potential chi0 (asState q) g) := by
+  unfold substrateC19Potential substratePotential
+  apply Differentiable.add
+  · apply Differentiable.add
+    · apply Differentiable.fun_sum
+      intro i _
+      exact native_site_differentiable i
+    · apply Differentiable.fun_sum
+      intro e _
+      exact native_area_differentiable (c19Bond g e)
+  · apply Differentiable.fun_sum
+    intro e _
+    exact native_spring_differentiable (c19Bond g e)
+
 theorem nativeL_differentiable (g : C19Lattice Site) (t : ℝ) :
     Differentiable ℝ (nativeL g t) := by
-  unfold nativeL substrateC19Lagrangian substrateLagrangian substratePotential
-    substrateSitePotential substrateRadialWell exteriorAreaBond substrateChiSpringBond
-    LeanDirac.kinetic asState asVelocity
-  simp [density, Fin.sum_univ_three, wedge, difference, readComplex,
-    Complex.normSq, Complex.mul_re, Complex.mul_im]
-  fun_prop
+  change Differentiable ℝ (fun x : E Site × E Site =>
+    LeanDirac.kinetic 1 (asVelocity x.2) - substrateC19Potential chi0 (asState x.1) g)
+  exact ((native_kinetic_differentiable (Site := Site)).comp differentiable_snd).sub
+    ((native_potential_differentiable g).comp differentiable_fst)
 
 /-- The unit kinetic metric has its literal finite real coordinate dot product
 as the native canonical momentum. -/
@@ -95,15 +163,18 @@ def momentumMap : E Site →L[ℝ] (E Site →L[ℝ] ℝ) :=
 
 @[simp] theorem momentumMap_apply (v : E Site) : momentumMap v = momentum v := rfl
 
-set_option maxHeartbeats 2000000 in
+private theorem affine_line_deriv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (x d : F) : HasDerivAt (fun ε : ℝ => x + ε • d) d 0 := by
+  have h : HasDerivAt (fun ε : ℝ => ε • d) d 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id' (0 : ℝ)).smul_const d)
+  exact h.const_add x
+
 private theorem line_deriv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : F → ℝ) (x d : F) (hf : DifferentiableAt ℝ f x) :
     HasDerivAt (fun ε : ℝ => f (x + ε • d)) (fderiv ℝ f x d) 0 := by
-  have hl : HasDerivAt (fun ε : ℝ => x + ε • d) d 0 := by
-    simpa using ((hasDerivAt_id' (0 : ℝ)).smul_const d).const_add x
-  have hF : HasFDerivAt f (fderiv ℝ f x) (x + (0 : ℝ) • d) := by
-    simpa using hf.hasFDerivAt
-  exact hF.comp_hasDerivAt 0 hl
+  have hEq : x = (fun ε : ℝ => x + ε • d) 0 := by simp only [zero_smul, add_zero]
+  have hF : HasFDerivAt f (fderiv ℝ f x) x := hf.hasFDerivAt
+  exact hF.comp_hasDerivAt_of_eq 0 (affine_line_deriv x d) hEq
 
 /-- The Fréchet slice in the independent theorem is the native canonical
 momentum; prove this by agreement on every real coordinate direction. -/
@@ -195,30 +266,30 @@ theorem phaseGenerator_hasFDerivAt (x : ℝ × E Site) :
       (phaseCLM.comp (ContinuousLinearMap.snd ℝ ℝ (E Site))) x :=
   (phaseCLM (Site := Site)).hasFDerivAt.comp x hasFDerivAt_snd
 
-set_option maxHeartbeats 2000000 in
-/-- The full native directional variation already verified in the owner is
-the independent theorem's first-prolongation Fréchet variation. -/
-theorem native_lagrangianVariation_zero (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
-    TauCeti.lagrangianVariation (nativeL g) phaseGenerator t (q,v) = 0 := by
-  rw [TauCeti.lagrangianVariation_apply, (phaseGenerator_hasFDerivAt (t,q)).fderiv]
-  change fderiv ℝ (nativeL g t) (q,v) (phaseCLM q, phaseCLM v) = 0
-  have hF := line_deriv (nativeL g t) (q,v) (phaseCLM q, phaseCLM v)
-    (nativeL_differentiable g t (q,v))
-  have hn := substrate_lagrangian_phase_directional_derivative_zero chi0 1
-    (asState q) (asVelocity v) (c19Bond g)
-  have heq : (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) =
+private theorem phase_line_eq (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
+    (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) =
       (fun ε : ℝ => substrateLagrangian chi0 1
         (stateLine (asState q) (commonPhaseTangent (asState q)) ε)
         (velocityLineV40_5 (asVelocity v) (commonPhaseVelocityTangent (asVelocity v)) ε)
         (c19Bond g)) := by
-    funext ε
-    change nativeL g t (q + ε • phaseCLM q, v + ε • phaseCLM v) = _
-    rw [nativeL, substrateC19Lagrangian, state_line, velocity_line, phase_state, phase_velocity]
-  have hn' : HasDerivAt
-      (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) 0 0 := by
-    rw [heq]
-    exact hn
-  exact hF.unique hn'
+  funext ε
+  change nativeL g t (q + ε • phaseCLM q, v + ε • phaseCLM v) = _
+  rw [nativeL, substrateC19Lagrangian, state_line, velocity_line, phase_state, phase_velocity]
+
+private theorem phase_line_zero (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
+    HasDerivAt (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) 0 0 := by
+  rw [phase_line_eq]
+  exact substrate_lagrangian_phase_directional_derivative_zero chi0 1
+    (asState q) (asVelocity v) (c19Bond g)
+
+/-- The full native directional variation already verified in the owner is
+ the independent theorem's first-prolongation Fréchet variation. -/
+theorem native_lagrangianVariation_zero (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
+    TauCeti.lagrangianVariation (nativeL g) phaseGenerator t (q,v) = 0 := by
+  rw [TauCeti.lagrangianVariation_apply, (phaseGenerator_hasFDerivAt (t,q)).fderiv]
+  change fderiv ℝ (nativeL g t) (q,v) (phaseCLM q, phaseCLM v) = 0
+  exact (line_deriv (nativeL g t) (q,v) (phaseCLM q, phaseCLM v)
+    (nativeL_differentiable g t (q,v))).unique (phase_line_zero g t q v)
 
 /-- Common phase charge is the actual native kinetic pairing with the two
 phase tangents, not a positive particle density or the physical electric
@@ -310,35 +381,39 @@ private theorem wedge_zero_left (u : C3) : wedge 0 u = 0 := by
   funext j
   fin_cases j <;> simp [wedge]
 
-set_option maxHeartbeats 1000000 in
+private theorem uniform_site_variation (t : ℝ) (d : E Site) (i : Site) :
+    substrateSitePotentialFirstVariation chi0 (asState (uniformQ t)) (asState d) i =
+      c3RealPair ((asState (uniformQ t)).psi i) ((asState d).psi i) := by
+  have hz : density (0 : C3) = 0 := by simp [density]
+  simp [substrateSitePotentialFirstVariation, uniform_chi, uniform_density,
+    substrateRadialWellFirstVariation, c3RealPair, hz]
+
+private theorem uniform_area_variation (t : ℝ) (d : E Site) (e : Bond Site) :
+    exteriorAreaBondFirstVariation chi0 (asState (uniformQ t)) (asState d) e = 0 := by
+  simp [exteriorAreaBondFirstVariation, bondAreaDifference, uniform_chi,
+    wedge_zero_left, difference, c3RealPair]
+
+private theorem uniform_spring_variation (t : ℝ) (d : E Site) (e : Bond Site) :
+    substrateChiSpringBondFirstVariation (asState (uniformQ t)) (asState d) e = 0 := by
+  simp [substrateChiSpringBondFirstVariation, chiBondDifference, uniform_chi,
+    difference, c3RealPair]
+
+private theorem uniform_full_variation (g : C19Lattice Site) (t : ℝ) (d : E Site) :
+    substratePotentialFirstVariation chi0 (asState (uniformQ t))
+      (asState d) (c19Bond g) = canonicalKineticMomentum 1 (asVelocity (uniformQ t))
+        (asVelocity d) := by
+  unfold substratePotentialFirstVariation
+  simp_rw [uniform_site_variation, uniform_area_variation, uniform_spring_variation]
+  simp [canonicalKineticMomentum, psiCanonicalMomentum, chiCanonicalMomentum,
+    asVelocity, asState, readComplex, uniformQ, c3RealPair]
+
 /-- Direct action check: the full first variation on the uniform state is
 precisely the matter kinetic-coordinate pairing with the configuration.
 Every bond term vanishes because chi is identically zero. -/
 theorem uniform_force (g : C19Lattice Site) (t : ℝ) :
     nativeForceEquation g (uniformQ t) (uniformA t) := by
   intro d
-  have hz : density (0 : C3) = 0 := by simp [density]
-  have hsite (i : Site) :
-      substrateSitePotentialFirstVariation chi0 (asState (uniformQ t)) (asState d) i =
-        c3RealPair ((asState (uniformQ t)).psi i) ((asState d).psi i) := by
-    simp [substrateSitePotentialFirstVariation, uniform_chi, uniform_density,
-      substrateRadialWellFirstVariation, c3RealPair, hz]
-  have harea (e : C19Edge Site) :
-      exteriorAreaBondFirstVariation chi0 (asState (uniformQ t)) (asState d) (c19Bond g e) = 0 := by
-    simp [exteriorAreaBondFirstVariation, bondAreaDifference, uniform_chi,
-      wedge_zero_left, difference, c3RealPair]
-  have hspring (e : C19Edge Site) :
-      substrateChiSpringBondFirstVariation (asState (uniformQ t)) (asState d) (c19Bond g e) = 0 := by
-    simp [substrateChiSpringBondFirstVariation, chiBondDifference, uniform_chi,
-      difference, c3RealPair]
-  have hpot : substratePotentialFirstVariation chi0 (asState (uniformQ t))
-      (asState d) (c19Bond g) = canonicalKineticMomentum 1 (asVelocity (uniformQ t))
-        (asVelocity d) := by
-    unfold substratePotentialFirstVariation
-    simp_rw [hsite, harea, hspring]
-    simp [canonicalKineticMomentum, psiCanonicalMomentum, chiCanonicalMomentum,
-      asVelocity, asState, readComplex, uniformQ, c3RealPair]
-  rw [hpot, canonical_eq_dot]
+  rw [uniform_full_variation, canonical_eq_dot]
   simp [uniformA, dot, neg_mul, Finset.sum_neg_distrib]
 
 theorem uniform_phase_velocity (t : ℝ) :

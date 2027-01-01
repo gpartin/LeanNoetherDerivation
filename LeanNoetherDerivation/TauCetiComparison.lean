@@ -95,6 +95,7 @@ def momentumMap : E Site →L[ℝ] (E Site →L[ℝ] ℝ) :=
 
 @[simp] theorem momentumMap_apply (v : E Site) : momentumMap v = momentum v := rfl
 
+set_option maxHeartbeats 2000000 in
 private theorem line_deriv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : F → ℝ) (x d : F) (hf : DifferentiableAt ℝ f x) :
     HasDerivAt (fun ε : ℝ => f (x + ε • d)) (fderiv ℝ f x d) 0 := by
@@ -156,7 +157,7 @@ theorem native_euler_lagrange (g : C19Lattice Site) (q v : ℝ → E Site)
     exact hforce d
   simp only [momentumMap_apply] at hm
   rw [he] at hm
-  simpa only [velocity_fderiv] using hm
+  simpa only [velocity_fderiv, Function.comp_def, momentumMap_apply] using hm
 
 def phaseRaw (q : E Site) (i : Index Site) : ℝ :=
   if i.2.2.2 = 0 then -q (i.1, i.2.1, i.2.2.1, 1)
@@ -196,6 +197,7 @@ theorem phaseGenerator_hasFDerivAt (x : ℝ × E Site) :
 
 /-- The full native directional variation already verified in the owner is
 the independent theorem's first-prolongation Fréchet variation. -/
+set_option maxHeartbeats 2000000 in
 theorem native_lagrangianVariation_zero (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
     TauCeti.lagrangianVariation (nativeL g) phaseGenerator t (q,v) = 0 := by
   rw [TauCeti.lagrangianVariation_apply, (phaseGenerator_hasFDerivAt (t,q)).fderiv]
@@ -243,6 +245,112 @@ theorem native_continuous_phase_charge_conserved (g : C19Lattice Site)
     (fun t _ => by rw [native_lagrangianVariation_zero]; simp)
     h₀ h₁
   simpa only [charge_identification] using key
+
+/-- Exact uniform occupied matter mode with chi zero. This is a classical
+solution of the full native finite action, including all directed bonds,
+not a physical vacuum model. Its phase charge is nonzero. -/
+def uniformQ (t : ℝ) : E Site :=
+  fun i => if i.1 = 0 ∧ i.2.2.1 = 0 then
+    if i.2.2.2 = 0 then Real.cos t else Real.sin t else 0
+
+def uniformV (t : ℝ) : E Site :=
+  fun i => if i.1 = 0 ∧ i.2.2.1 = 0 then
+    if i.2.2.2 = 0 then -Real.sin t else Real.cos t else 0
+
+def uniformA (t : ℝ) : E Site := -uniformQ t
+
+theorem uniform_position_deriv (t : ℝ) :
+    HasDerivAt (uniformQ (Site := Site)) (uniformV t) t := by
+  apply hasDerivAt_pi.mpr
+  intro i
+  by_cases hi : i.1 = 0 ∧ i.2.2.1 = 0
+  · by_cases hri : i.2.2.2 = 0
+    · simpa [uniformQ, uniformV, hi, hri] using Real.hasDerivAt_cos t
+    · simpa [uniformQ, uniformV, hi, hri] using Real.hasDerivAt_sin t
+  · simpa [uniformQ, uniformV, hi] using hasDerivAt_const t (0 : ℝ)
+
+theorem uniform_velocity_deriv (t : ℝ) :
+    HasDerivAt (uniformV (Site := Site)) (uniformA t) t := by
+  apply hasDerivAt_pi.mpr
+  intro i
+  by_cases hi : i.1 = 0 ∧ i.2.2.1 = 0
+  · by_cases hri : i.2.2.2 = 0
+    · simpa [uniformA, uniformQ, uniformV, hi, hri] using (Real.hasDerivAt_sin t).neg
+    · simpa [uniformA, uniformQ, uniformV, hi, hri] using Real.hasDerivAt_cos t
+  · simpa [uniformA, uniformQ, uniformV, hi] using hasDerivAt_const t (0 : ℝ)
+
+private theorem uniform_chi (t : ℝ) (s : Site) :
+    (asState (uniformQ t)).chi s = 0 := by
+  funext j
+  simp [asState, readComplex, uniformQ]
+
+private theorem uniform_psi (t : ℝ) (s : Site) :
+    (asState (uniformQ t)).psi s =
+      ![(Real.cos t : ℂ) + (Real.sin t : ℂ) * Complex.I, 0, 0] := by
+  funext j
+  fin_cases j <;> simp [asState, readComplex, uniformQ]
+
+private theorem uniform_density (t : ℝ) (s : Site) :
+    density ((asState (uniformQ t)).psi s) = 1 := by
+  rw [uniform_psi]
+  simp [density, Fin.sum_univ_three, Complex.normSq, Complex.mul_re, Complex.mul_im]
+  nlinarith [Real.sin_sq_add_cos_sq t]
+
+private theorem wedge_zero_left (u : C3) : wedge 0 u = 0 := by
+  funext j
+  fin_cases j <;> simp [wedge]
+
+/-- Direct action check: the full first variation on the uniform state is
+precisely the matter kinetic-coordinate pairing with the configuration.
+Every bond term vanishes because chi is identically zero. -/
+set_option maxHeartbeats 1000000 in
+theorem uniform_force (g : C19Lattice Site) (t : ℝ) :
+    nativeForceEquation g (uniformQ t) (uniformA t) := by
+  intro d
+  have hsite (i : Site) :
+      substrateSitePotentialFirstVariation chi0 (asState (uniformQ t)) (asState d) i =
+        c3RealPair ((asState (uniformQ t)).psi i) ((asState d).psi i) := by
+    simp [substrateSitePotentialFirstVariation, uniform_chi, uniform_density,
+      substrateRadialWellFirstVariation, c3RealPair, density]
+  have harea (e : C19Edge Site) :
+      exteriorAreaBondFirstVariation chi0 (asState (uniformQ t)) (asState d) (c19Bond g e) = 0 := by
+    simp [exteriorAreaBondFirstVariation, bondAreaDifference, uniform_chi,
+      wedge_zero_left, difference, c3RealPair]
+  have hspring (e : C19Edge Site) :
+      substrateChiSpringBondFirstVariation (asState (uniformQ t)) (asState d) (c19Bond g e) = 0 := by
+    simp [substrateChiSpringBondFirstVariation, chiBondDifference, uniform_chi,
+      difference, c3RealPair]
+  have hpot : substratePotentialFirstVariation chi0 (asState (uniformQ t))
+      (asState d) (c19Bond g) = canonicalKineticMomentum 1 (asVelocity (uniformQ t))
+        (asVelocity d) := by
+    unfold substratePotentialFirstVariation
+    simp_rw [hsite, harea, hspring]
+    simp [canonicalKineticMomentum, psiCanonicalMomentum, chiCanonicalMomentum,
+      asVelocity, asState, readComplex, uniformQ, c3RealPair]
+  rw [hpot, canonical_eq_dot]
+  simp [uniformA, dot, neg_mul, Finset.sum_neg_distrib]
+
+theorem uniform_phase_velocity (t : ℝ) :
+    phaseCLM (uniformQ (Site := Site) t) = uniformV t := by
+  funext i
+  rcases i with ⟨b,s,j,r⟩
+  fin_cases r <;> simp [phaseRaw, uniformQ, uniformV] <;> split_ifs <;> simp_all
+
+/-- At t=0 a one-site homogeneous solution has unit native phase charge.
+The explicit independent-charge witness avoids a zero-solution-only comparison. -/
+theorem uniform_unit_charge_zero :
+    nativeCharge (uniformQ (Site := Unit) 0) (uniformV 0) = 1 := by
+  unfold nativeCharge
+  rw [← phase_velocity, canonical_eq_dot, uniform_phase_velocity]
+  norm_num [dot, uniformV, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_three]
+
+theorem uniform_unit_charge (g : C19Lattice Unit) (t : ℝ) :
+    nativeCharge (uniformQ t) (uniformV t) = 1 := by
+  have hc := native_continuous_phase_charge_conserved g uniformQ uniformV uniformA
+    isOpen_univ isPreconnected_univ
+    (fun t _ => uniform_position_deriv t) (fun t _ => uniform_velocity_deriv t)
+    (fun t _ => uniform_force g t) (t₀ := t) (t₁ := 0) (Set.mem_univ _) (Set.mem_univ _)
+  exact hc.trans uniform_unit_charge_zero
 
 end
 end LeanNoether.TauCetiComparison

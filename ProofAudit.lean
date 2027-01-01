@@ -18,3 +18,6 @@ run_cmd do
 #print axioms LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved
 #print axioms LeanNoether.TauCetiComparison.native_euler_lagrange
 #print axioms LeanNoether.TauCetiComparison.charge_identification
+
+#print axioms LeanNoether.TauCetiComparison.uniform_force
+#print axioms LeanNoether.TauCetiComparison.uniform_unit_charge

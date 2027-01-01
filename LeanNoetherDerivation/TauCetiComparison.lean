@@ -195,9 +195,9 @@ theorem phaseGenerator_hasFDerivAt (x : ℝ × E Site) :
       (phaseCLM.comp (ContinuousLinearMap.snd ℝ ℝ (E Site))) x :=
   (phaseCLM (Site := Site)).hasFDerivAt.comp x hasFDerivAt_snd
 
+set_option maxHeartbeats 2000000 in
 /-- The full native directional variation already verified in the owner is
 the independent theorem's first-prolongation Fréchet variation. -/
-set_option maxHeartbeats 2000000 in
 theorem native_lagrangianVariation_zero (g : C19Lattice Site) (t : ℝ) (q v : E Site) :
     TauCeti.lagrangianVariation (nativeL g) phaseGenerator t (q,v) = 0 := by
   rw [TauCeti.lagrangianVariation_apply, (phaseGenerator_hasFDerivAt (t,q)).fderiv]
@@ -206,10 +206,18 @@ theorem native_lagrangianVariation_zero (g : C19Lattice Site) (t : ℝ) (q v : E
     (nativeL_differentiable g t (q,v))
   have hn := substrate_lagrangian_phase_directional_derivative_zero chi0 1
     (asState q) (asVelocity v) (c19Bond g)
+  have heq : (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) =
+      (fun ε : ℝ => substrateLagrangian chi0 1
+        (stateLine (asState q) (commonPhaseTangent (asState q)) ε)
+        (velocityLineV40_5 (asVelocity v) (commonPhaseVelocityTangent (asVelocity v)) ε)
+        (c19Bond g)) := by
+    funext ε
+    change nativeL g t (q + ε • phaseCLM q, v + ε • phaseCLM v) = _
+    rw [nativeL, substrateC19Lagrangian, state_line, velocity_line, phase_state, phase_velocity]
   have hn' : HasDerivAt
       (fun ε : ℝ => nativeL g t ((q,v) + ε • (phaseCLM q, phaseCLM v))) 0 0 := by
-    simpa [nativeL, substrateC19Lagrangian, state_line, velocity_line,
-      phase_state, phase_velocity] using hn
+    rw [heq]
+    exact hn
   exact hF.unique hn'
 
 /-- Common phase charge is the actual native kinetic pairing with the two
@@ -275,7 +283,8 @@ theorem uniform_velocity_deriv (t : ℝ) :
   intro i
   by_cases hi : i.1 = 0 ∧ i.2.2.1 = 0
   · by_cases hri : i.2.2.2 = 0
-    · simpa [uniformA, uniformQ, uniformV, hi, hri] using (Real.hasDerivAt_sin t).neg
+    · have hneg : HasDerivAt (fun x : ℝ => -Real.sin x) (-Real.cos t) t := (Real.hasDerivAt_sin t).neg
+      simpa [uniformA, uniformQ, uniformV, hi, hri] using hneg
     · simpa [uniformA, uniformQ, uniformV, hi, hri] using Real.hasDerivAt_cos t
   · simpa [uniformA, uniformQ, uniformV, hi] using hasDerivAt_const t (0 : ℝ)
 
@@ -293,25 +302,27 @@ private theorem uniform_psi (t : ℝ) (s : Site) :
 private theorem uniform_density (t : ℝ) (s : Site) :
     density ((asState (uniformQ t)).psi s) = 1 := by
   rw [uniform_psi]
-  simp [density, Fin.sum_univ_three, Complex.normSq, Complex.mul_re, Complex.mul_im]
+  simp [density, Fin.sum_univ_three, Complex.normSq, Complex.mul_re, Complex.mul_im,
+    -Complex.ofReal_cos, -Complex.ofReal_sin]
   nlinarith [Real.sin_sq_add_cos_sq t]
 
 private theorem wedge_zero_left (u : C3) : wedge 0 u = 0 := by
   funext j
   fin_cases j <;> simp [wedge]
 
+set_option maxHeartbeats 1000000 in
 /-- Direct action check: the full first variation on the uniform state is
 precisely the matter kinetic-coordinate pairing with the configuration.
 Every bond term vanishes because chi is identically zero. -/
-set_option maxHeartbeats 1000000 in
 theorem uniform_force (g : C19Lattice Site) (t : ℝ) :
     nativeForceEquation g (uniformQ t) (uniformA t) := by
   intro d
+  have hz : density (0 : C3) = 0 := by simp [density]
   have hsite (i : Site) :
       substrateSitePotentialFirstVariation chi0 (asState (uniformQ t)) (asState d) i =
         c3RealPair ((asState (uniformQ t)).psi i) ((asState d).psi i) := by
     simp [substrateSitePotentialFirstVariation, uniform_chi, uniform_density,
-      substrateRadialWellFirstVariation, c3RealPair, density]
+      substrateRadialWellFirstVariation, c3RealPair, hz]
   have harea (e : C19Edge Site) :
       exteriorAreaBondFirstVariation chi0 (asState (uniformQ t)) (asState d) (c19Bond g e) = 0 := by
     simp [exteriorAreaBondFirstVariation, bondAreaDifference, uniform_chi,
@@ -345,7 +356,7 @@ theorem uniform_unit_charge_zero :
   norm_num [dot, uniformV, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_three]
 
 theorem uniform_unit_charge (g : C19Lattice Unit) (t : ℝ) :
-    nativeCharge (uniformQ t) (uniformV t) = 1 := by
+    nativeCharge (uniformQ (Site := Unit) t) (uniformV t) = 1 := by
   have hc := native_continuous_phase_charge_conserved g uniformQ uniformV uniformA
     isOpen_univ isPreconnected_univ
     (fun t _ => uniform_position_deriv t) (fun t _ => uniform_velocity_deriv t)

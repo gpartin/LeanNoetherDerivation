@@ -8,3 +8,8 @@ name = "LeanNoetherDerivation"
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
 rev = "0604380407f4bf6806e378802ae226bcc0826383"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"

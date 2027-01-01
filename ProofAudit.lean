@@ -14,3 +14,7 @@ run_cmd do
           unless [``propext, ``Classical.choice, ``Quot.sound].contains axiomName do
             throwError "{declaration} uses {axiomName}"
       logInfo m!"CHECKED_MODULE {moduleName}"
+
+#print axioms LeanNoether.TauCetiComparison.native_continuous_phase_charge_conserved
+#print axioms LeanNoether.TauCetiComparison.native_euler_lagrange
+#print axioms LeanNoether.TauCetiComparison.charge_identification

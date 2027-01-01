@@ -23,3 +23,4 @@ import LeanNoetherDerivation.PhaseContraction
 import LeanNoetherDerivation.Audit
 import LeanNoetherDerivation.Variational
 import LeanNoetherDerivation.PathBounds
+import LeanNoetherDerivation.TauCetiComparison

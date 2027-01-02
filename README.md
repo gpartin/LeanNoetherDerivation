@@ -85,6 +85,20 @@ first spatial moment. Constant coordinate readouts have zero translation
 flux. This is a finite action-derived interface for later stress/momentum
 work; it is not yet a continuum tensor or a physical momentum identification.
 
+## Accepted independent Noether comparison
+
+[LeanPool cleanup #1825](https://github.com/LeanPool/lean-pool/pull/1825)
+accepted the [continuous phase comparison](https://github.com/LeanPool/lean-pool/blob/174604ded865ba82bccac6dccf348b375d045255/LeanPool/GlobalPhaseNoether/TauCetiComparison.lean).
+Continuous real coordinates that satisfy the complete native force equation
+satisfy the independently defined Tau Ceti Fréchet Euler–Lagrange condition.
+The full native common phase tangent has zero independent first-prolongation
+Lagrangian variation, and the independent Noether charge equals the native
+canonical kinetic phase pairing. The imported theorem therefore gives
+constancy of the native phase charge on the stated open preconnected time
+interval. The explicitly defined uniform one-site rotation has native phase
+charge one at every time (`uniform_unit_charge`), not a separately established
+physical particle or electric-charge identification. This accepted formal
+comparison is not empirical validation or journal peer review.
 ## Research paper
 
 [Exact phase-link conservation from a finite two-field lattice action](paper/C19_Noether.pdf) ([editable LaTeX source](paper/C19_Noether.tex)). The manuscript is licensed under CC BY-NC-ND 4.0; the Lean software retains its existing license.
